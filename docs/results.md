@@ -45,11 +45,12 @@ alike in every image.
 
 | Package `Segmenter` vs | Potholes matched | Mean / min mask IoU | Max score diff | Unmatched (ours / ref) | Mean road IoU |
 |---|---|---|---|---|---|
-| Ultralytics, same ONNX file | 115 | **0.996** / 0.924 | 0.000 | 0 / 0 | 0.999 |
+| Ultralytics, same ONNX file | 115 | **1.000** / 0.9995 | 0.000 | 0 / 0 | 1.000 |
 | Ultralytics, best.pt | 105 | 0.977 / 0.774 | 0.116 | 10 / 1 | 0.985 |
 
-Against the same ONNX file the detections and scores are identical; the remaining mask
-difference is rounding at mask edges (lowest on the small 400x300 frames, 0.988). Against
+Against the same ONNX file the detections, scores and masks are identical (updated
+2026-11-27 after the per-box float mask resize; the first version scored 0.996 / 0.924,
+from uint8 rounding at mask edges). Against
 best.pt the input differs on non-square frames: PyTorch letterboxes to the smallest
 32-multiple rectangle, ONNX to a fixed square. This does not cost accuracy (val above:
 ONNX = best.pt with square input at 640 and 320). A first version that thresholded after
@@ -66,3 +67,22 @@ share of visible labelled-pothole frames with a tracked pothole (box IoU ≥ 0.3
 |---|---|---|---|---|---|
 | dashcam (zoom, 30 FPS, 60 frames) | 29 | 0.811 | 0.742 | 0 | 6 |
 | drone (pan, 5 Hz, 20 frames) | 30 | 0.825 | 0.725 | 0 | 2 |
+
+## Pixel metrics of the v1.0 package (val, report)
+
+`training/scripts/pixel_eval.py`, 640 px ONNX, `configs/pipeline.yaml`, 471 val images (road on
+the 264 hand-labelled ones). 95% CI from 2,000 bootstrap resamples of images (seed 0);
+images from one video are not independent, so the intervals are probably too narrow.
+Details in `docs/runs/baseline/pixel_val.json`.
+
+| Metric | Value | 95% CI |
+|---|---|---|
+| Pothole Dice, pooled pixels | 0.771 | 0.734–0.801 |
+| Pothole IoU, pooled pixels | 0.627 | 0.580–0.668 |
+| Pothole IoU, mean per image | 0.585 | 0.557–0.612 |
+| Road IoU, road mask only | 0.876 | 0.864–0.888 |
+| Road IoU, potholes filled (shipped) | 0.926 | 0.917–0.934 |
+
+Road IoU without filling is lower than failures.md's 0.908 because that number used
+Ultralytics' polygon output, which closes holes in the road mask; with filling the two
+agree (0.926 vs 0.927).

@@ -1,0 +1,148 @@
+{
+  "sources": {
+    "potholes-and-roads-instance-segmentation-nga49-v1": {
+      "images": 1355,
+      "originals": 1355,
+      "excluded": 0,
+      "dropped_box_only_image": 451,
+      "dropped_no_road": 1,
+      "kept": 903,
+      "box_lines_duplicate": 1455,
+      "labels_deleted": {},
+      "instances_kept": {
+        "pothole": 1515,
+        "road": 923
+      },
+      "groups": 629,
+      "largest_group": 81
+    },
+    "road-segmentation-onvjk-v2": {
+      "images": 2268,
+      "originals": 916,
+      "excluded": 30,
+      "dropped_box_only_image": 0,
+      "dropped_no_road": 0,
+      "kept": 886,
+      "box_lines_duplicate": 0,
+      "labels_deleted": {},
+      "instances_kept": {
+        "road": 1069,
+        "pothole": 1269
+      },
+      "groups": 471,
+      "largest_group": 85
+    },
+    "pothole-segmentation-7fnkw-v2": {
+      "images": 4793,
+      "originals": 1990,
+      "excluded": 0,
+      "dropped_box_only_image": 0,
+      "dropped_no_road": 0,
+      "kept": 1990,
+      "box_lines_duplicate": 0,
+      "labels_deleted": {
+        "vehicle": 4756,
+        "sewer": 443,
+        "manhole": 398
+      },
+      "instances_kept": {
+        "pothole": 2743
+      },
+      "groups": 441,
+      "largest_group": 132
+    }
+  },
+  "total_kept": 3779,
+  "total_real_road": 1789,
+  "imbalance": {
+    "road_area_frac_mean_real_road_images": 0.4743655865428919,
+    "pothole_area_frac_mean": 0.021859397336404907,
+    "images_without_pothole": 261
+  },
+  "dedup": {
+    "remove_max": 4,
+    "link_max": 6,
+    "link_across_sources": false,
+    "removed_per_source": {
+      "potholes-and-roads-instance-segmentation-nga49-v1": 26,
+      "road-segmentation-onvjk-v2": 7,
+      "pothole-segmentation-7fnkw-v2": 601
+    },
+    "removed_total": 634,
+    "kept_total": 3145,
+    "groups_before_linking": 1526,
+    "groups_after_linking": 1491,
+    "largest_groups": [
+      {
+        "group": "gn:V1F_HY_0849_20210125_145559",
+        "images": 132,
+        "sources": {
+          "pothole-segmentation-7fnkw-v2": 132
+        }
+      },
+      {
+        "group": "gn:V1F_HY_3581_20210125_115055",
+        "images": 95,
+        "sources": {
+          "pothole-segmentation-7fnkw-v2": 95
+        }
+      },
+      {
+        "group": "gn:frame_12",
+        "images": 86,
+        "sources": {
+          "pothole-segmentation-7fnkw-v2": 86
+        }
+      },
+      {
+        "group": "rs:Screenshot-2023-07-04",
+        "images": 85,
+        "sources": {
+          "road-segmentation-onvjk-v2": 85
+        }
+      },
+      {
+        "group": "gn:frame_11",
+        "images": 80,
+        "sources": {
+          "pothole-segmentation-7fnkw-v2": 80
+        }
+      },
+      {
+        "group": "pr:149_jpg",
+        "images": 70,
+        "sources": {
+          "potholes-and-roads-instance-segmentation-nga49-v1": 70
+        }
+      },
+      {
+        "group": "rs:Screenshot-2023-07-10",
+        "images": 68,
+        "sources": {
+          "road-segmentation-onvjk-v2": 68
+        }
+      },
+      {
+        "group": "rs:Screenshot-2023-07-06",
+        "images": 63,
+        "sources": {
+          "road-segmentation-onvjk-v2": 63
+        }
+      },
+      {
+        "group": "rs:VID_20230625_122407",
+        "images": 46,
+        "sources": {
+          "road-segmentation-onvjk-v2": 46
+        }
+      },
+      {
+        "group": "rs:Screenshot-2023-07-07",
+        "images": 41,
+        "sources": {
+          "road-segmentation-onvjk-v2": 41
+        }
+      }
+    ]
+  }
+}

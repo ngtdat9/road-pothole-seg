@@ -1,0 +1,98 @@
+{
+  "seed": 0,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "train": {
+    "images": 2199,
+    "share": 0.6992,
+    "real_road_images": 1228,
+    "potholes": 3257,
+    "per_source": {
+      "pothole-segmentation-7fnkw-v2": {
+        "images": 971,
+        "potholes": 1351,
+        "groups": 293
+      },
+      "potholes-and-roads-instance-segmentation-nga49-v1": {
+        "images": 613,
+        "potholes": 1038,
+        "groups": 435
+      },
+      "road-segmentation-onvjk-v2": {
+        "images": 615,
+        "potholes": 868,
+        "groups": 324
+      }
+    }
+  },
+  "val": {
+    "images": 473,
+    "share": 0.1504,
+    "real_road_images": 264,
+    "potholes": 705,
+    "per_source": {
+      "pothole-segmentation-7fnkw-v2": {
+        "images": 209,
+        "potholes": 288,
+        "groups": 60
+      },
+      "potholes-and-roads-instance-segmentation-nga49-v1": {
+        "images": 132,
+        "potholes": 222,
+        "groups": 92
+      },
+      "road-segmentation-onvjk-v2": {
+        "images": 132,
+        "potholes": 195,
+        "groups": 65
+      }
+    }
+  },
+  "test": {
+    "images": 473,
+    "share": 0.1504,
+    "real_road_images": 264,
+    "potholes": 689,
+    "per_source": {
+      "pothole-segmentation-7fnkw-v2": {
+        "images": 209,
+        "potholes": 287,
+        "groups": 62
+      },
+      "potholes-and-roads-instance-segmentation-nga49-v1": {
+        "images": 132,
+        "potholes": 217,
+        "groups": 93
+      },
+      "road-segmentation-onvjk-v2": {
+        "images": 132,
+        "potholes": 185,
+        "groups": 67
+      }
+    }
+  },
+  "pseudo_road": {
+    "pseudo_labelled": 1175,
+    "pseudo_labelled_per_split": {
+      "train": 968,
+      "val": 207
+    },
+    "without_road": 0,
+    "rejected": [
+      "gn_frame_2_0085_jpg",
+      "gn_frame_2_0105_jpg",
+      "gn_frame_2_0109_jpg",
+      "gn_ys_008_png_jpg",
+      "gn_ys_009_png_jpg"
+    ],
+    "offroad_pothole_labels_dropped": 13,
+    "images": {
+      "train": 2196,
+      "val": 471,
+      "test": 473
+    }
+  }
+}

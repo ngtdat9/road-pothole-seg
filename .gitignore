@@ -27,3 +27,6 @@ outputs/
 # local working notes, not published
 CLAUDE.md
 docs/plans/
+
+# built report PDFs (docs/report/build.sh)
+reports/

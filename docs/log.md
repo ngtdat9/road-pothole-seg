@@ -148,6 +148,14 @@ GIF; per-stage benchmark (Mac M1 CPU at 1280x720: 16.7 / 25.1 / 50.5 FPS at 640 
 320, target 15+ met after cutting mask decoding from 12.4 to 4.0 ms); README for v1.0;
 released `v1.0`. The PC benchmark was dropped.
 
+- 2026-11-29: progress report. `training/scripts/pixel_eval.py` (val, v1.0 package): pothole
+  Dice 0.771 (95% CI 0.734-0.801), road IoU 0.876 without and 0.926 with potholes filled
+  (CIs do not overlap). Tracker check now saves JSON (`track_sim --out`); data reports
+  copied to `docs/runs/dataset/`. `scripts/make_figures.py` writes the SVGs and
+  `docs/report/numbers.json` (every report number with its source file and key);
+  `docs/report/build.sh` prints `docs/report/report.html` to `reports/*.pdf` (gitignored).
+  results.md's ONNX check row updated to the post-speed-fix value (1.000).
+
 ## Project 1 summary (v1.0, 2026-11-28)
 
 - **What shipped:** an installable package (`Segmenter`, `analyse_potholes`,

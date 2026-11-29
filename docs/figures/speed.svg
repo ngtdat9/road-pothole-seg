@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 176" width="680" height="176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img">
+<title>Median latency per frame by stage, Mac M1 CPU, 1280x720 video</title>
+<rect width="680" height="176" fill="#ffffff"/>
+<rect x="70.0" y="8.0" width="12.0" height="12.0" fill="#BDBDBD"/>
+<text x="87.0" y="18.0" font-size="11" fill="#1F2328" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">preprocess</text>
+<rect x="162.0" y="8.0" width="12.0" height="12.0" fill="#0072B2"/>
+<text x="179.0" y="18.0" font-size="11" fill="#1F2328" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">inference</text>
+<rect x="247.8" y="8.0" width="12.0" height="12.0" fill="#4D4D4D"/>
+<text x="264.8" y="18.0" font-size="11" fill="#1F2328" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">postprocess</text>
+<rect x="346.0" y="8.0" width="12.0" height="12.0" fill="#8C8C8C"/>
+<text x="363.0" y="18.0" font-size="11" fill="#1F2328" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">analyse</text>
+<rect x="419.4" y="8.0" width="12.0" height="12.0" fill="#E0E0E0"/>
+<text x="436.4" y="18.0" font-size="11" fill="#1F2328" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">track</text>
+<line x1="70.0" y1="30.0" x2="70.0" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="70.0" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<line x1="147.1" y1="30.0" x2="147.1" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="147.1" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<line x1="224.3" y1="30.0" x2="224.3" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="224.3" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<line x1="301.4" y1="30.0" x2="301.4" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="301.4" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<line x1="378.6" y1="30.0" x2="378.6" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="378.6" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<line x1="455.7" y1="30.0" x2="455.7" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="455.7" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<line x1="532.9" y1="30.0" x2="532.9" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="532.9" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<line x1="610.0" y1="30.0" x2="610.0" y2="142.0" stroke="#E0E0E0" stroke-width="1"/>
+<text x="610.0" y="156.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">70</text>
+<text x="340.0" y="172.0" font-size="11" fill="#4D4D4D" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">median milliseconds per frame (full pipeline)</text>
+<text x="62.0" y="49.0" font-size="12" fill="#1F2328" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">640 px</text>
+<rect x="70.0" y="34.0" width="17.4" height="22.0" fill="#BDBDBD"/>
+<rect x="87.4" y="34.0" width="402.8" height="22.0" fill="#0072B2"/>
+<rect x="490.2" y="34.0" width="30.5" height="22.0" fill="#4D4D4D"/>
+<rect x="520.7" y="34.0" width="2.4" height="22.0" fill="#8C8C8C"/>
+<rect x="523.1" y="34.0" width="1.4" height="22.0" fill="#E0E0E0"/>
+<text x="530.4" y="49.0" font-size="11" fill="#4D4D4D" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60 ms · 16.7 FPS</text>
+<text x="62.0" y="83.0" font-size="12" fill="#1F2328" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">480 px</text>
+<rect x="70.0" y="68.0" width="12.7" height="22.0" fill="#BDBDBD"/>
+<rect x="82.7" y="68.0" width="260.2" height="22.0" fill="#0072B2"/>
+<rect x="342.9" y="68.0" width="22.4" height="22.0" fill="#4D4D4D"/>
+<rect x="365.3" y="68.0" width="0.2" height="22.0" fill="#8C8C8C"/>
+<rect x="365.5" y="68.0" width="1.1" height="22.0" fill="#E0E0E0"/>
+<text x="372.5" y="83.0" font-size="11" fill="#4D4D4D" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40 ms · 25.1 FPS</text>
+<text x="62.0" y="117.0" font-size="12" fill="#1F2328" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">320 px</text>
+<rect x="70.0" y="102.0" width="8.1" height="22.0" fill="#BDBDBD"/>
+<rect x="78.1" y="102.0" width="124.7" height="22.0" fill="#0072B2"/>
+<rect x="202.8" y="102.0" width="15.0" height="22.0" fill="#4D4D4D"/>
+<rect x="217.7" y="102.0" width="0.1" height="22.0" fill="#8C8C8C"/>
+<rect x="217.8" y="102.0" width="0.7" height="22.0" fill="#E0E0E0"/>
+<text x="224.5" y="117.0" font-size="11" fill="#4D4D4D" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20 ms · 50.5 FPS</text>
+</svg>

@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>road-pothole-seg progress report</title>
+<!-- Every number in this file is a <span data-n="key">. The values come from numbers.js,
+     which scripts/make_figures.py writes from the result files in docs/runs/.
+     Do not type numbers into this file. Build: docs/report/build.sh -->
+<script src="numbers.js"></script>
+<style>
+:root {
+  --ink: #1F2328; --muted: #57606A; --rule: #D0D7DE; --soft: #F6F8FA;
+  --accent: #0072B2; --accent-soft: #E6F0F8; --pothole: #E69F00;
+}
+* { box-sizing: border-box; }
+html { background: #fff; }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font: 10pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+main { max-width: 180mm; margin: 0 auto; padding: 0 0 12mm; }
+h1 { font-size: 20pt; line-height: 1.15; margin: 0 0 2mm; letter-spacing: -0.01em; }
+h2 { font-size: 14pt; margin: 9mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1.5px solid var(--ink);
+     break-after: avoid; }
+h3 { font-size: 11pt; margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; orphans: 3; widows: 3; }
+li { orphans: 2; widows: 2; }
+ul { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+code { font: 8.6pt/1.4 Menlo, Consolas, monospace; background: var(--soft); padding: 0 1mm;
+       border-radius: 2px; }
+pre { font: 8.2pt/1.45 Menlo, Consolas, monospace; background: var(--soft); padding: 3mm;
+      border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 3mm;
+      break-inside: avoid; }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { font-size: 12pt; color: var(--muted); margin: 0 0 4mm; }
+.byline { font-size: 8.8pt; color: var(--muted); border-top: 1px solid var(--rule);
+          border-bottom: 1px solid var(--rule); padding: 2mm 0; margin-bottom: 5mm; }
+.byline b { color: var(--ink); font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 0 0 5mm; }
+.kpi { border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 2.5mm 3mm;
+       border-radius: 2px; }
+.kpi .v { font-size: 19pt; font-weight: 700; line-height: 1.1; color: var(--ink);
+          font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: 8.4pt; font-weight: 600; margin-top: 1mm; }
+.kpi .d { font-size: 7.6pt; color: var(--muted); margin-top: 0.8mm; }
+figure { margin: 0 0 4mm; break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 1.2mm; }
+figcaption b { color: var(--ink); }
+.panel-head { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 7.8pt;
+              color: var(--muted); text-align: center; margin-bottom: 0.8mm; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 8.8pt;
+        break-inside: avoid; }
+table.long { break-inside: auto; }
+tr { break-inside: avoid; }
+.figwrap { break-inside: avoid; }
+figure.narrow img { width: 82%; margin: 0 auto; }
+th, td { text-align: left; padding: 1.3mm 2mm; border-bottom: 1px solid var(--rule);
+         vertical-align: top; }
+th { font-weight: 600; border-bottom: 1.5px solid var(--ink); background: #fff; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: var(--accent-soft); }
+.box { border: 1px solid var(--rule); border-left: 3px solid var(--muted); background: var(--soft);
+       padding: 3mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+.box h3 { margin-top: 0; }
+.box ul { margin-bottom: 0; }
+.toc { columns: 2; column-gap: 8mm; font-size: 9.2pt; margin: 0; padding-left: 0;
+       list-style: none; }
+.toc li { margin-bottom: 1mm; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a span { color: var(--muted); display: inline-block; width: 6mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.find { margin-top: 1mm; }
+.legend-sw { display: inline-block; width: 8pt; height: 8pt; border-radius: 1px;
+             vertical-align: -1px; margin: 0 1mm 0 2mm; }
+.small { font-size: 8.4pt; color: var(--muted); }
+.cover-label { font-size: 8.4pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+               color: var(--muted); margin: 4mm 0 1.5mm; }
+.page-break { break-before: page; }
+.missing { background: #FFE08A; color: #000; }
+
+@page { size: A4; margin: 15mm 15mm 17mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Arial,
+                   sans-serif; color: #57606A; }
+  @bottom-left { content: "road-pothole-seg · progress report"; font: 8pt "Helvetica Neue", Arial,
+                 sans-serif; color: #8C959F; }
+}
+@page :first { @bottom-left { content: none; } }
+@media print { main { max-width: none; padding: 0; } a { color: inherit; } }
+@media screen { main { padding: 12mm 6mm; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ============================================================ 1. COVER -->
+<section id="cover">
+  <h1>Real-time road and pothole segmentation on CPU</h1>
+  <p class="sub">Progress report, Project 1 (weeks 1–5): a YOLO26n-seg model exported to ONNX and
+    released as an installable Python package (v1.0)</p>
+  <div class="byline">
+    <b>Ngo Thanh Dat</b> · AI, Sejong University · 2026-11-29 ·
+    Code: <b>github.com/ngtdat9/road-pothole-seg</b> ·
+    Run reported: <b>baseline</b> (commit <span data-n="commit_baseline"></span>), release v1.0
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v" data-n="test_640_pothole_map50"></div>
+      <div class="l">Pothole mask mAP50</div>
+      <div class="d">test split, 640 px, opened once; one training seed, no CI</div></div>
+    <div class="kpi"><div class="v" data-n="pix_pothole_dice_pooled"></div>
+      <div class="l">Pothole Dice (pixels)</div>
+      <div class="d">val; 95% CI <span data-n="pix_pothole_dice_pooled_lo"></span>–<span data-n="pix_pothole_dice_pooled_hi"></span></div></div>
+    <div class="kpi"><div class="v" data-n="pix_road_iou_mean_fill"></div>
+      <div class="l">Road IoU</div>
+      <div class="d">val, <span data-n="pix_real_road"></span> hand-labelled images; 95% CI
+        <span data-n="pix_road_iou_mean_fill_lo"></span>–<span data-n="pix_road_iou_mean_fill_hi"></span></div></div>
+    <div class="kpi"><div class="v"><span data-n="fps_640"></span> FPS</div>
+      <div class="l">Full pipeline, CPU only</div>
+      <div class="d"><span data-n="bench_cpu"></span>, 640 px model,
+        <span data-n="bench_w"></span>×<span data-n="bench_h"></span> video, median</div></div>
+  </div>
+
+  <div class="cover-label">Examples (val split, typical, not best cases)</div>
+  <figure>
+    <div class="panel-head"><div>image</div><div>hand labels</div><div>prediction (v1.0 package)</div></div>
+    <img src="../figures/examples/pr_img-411_jpg.jpg" alt="Rural road with many water-filled potholes: image, labels and prediction">
+    <figcaption>Many small potholes on a wet rural road. Pothole IoU on this image
+      <span data-n="ex_pr_img_411_jpg_iou"></span>, road IoU <span data-n="ex_pr_img_411_jpg_road"></span>
+      (median pothole IoU over val images: <span data-n="pix_median_image_iou"></span>).</figcaption>
+  </figure>
+  <figure>
+    <img src="../figures/examples/pr_vlcsnap-2020-04-12-02h34m20s408_jpg.jpg" alt="Dashcam frame with two small potholes: image, labels and prediction">
+    <figcaption>Dashcam frame with two small potholes. Pothole IoU
+      <span data-n="ex_pr_vlcsnap_2020_04_12_02h34m20s408_jpg_iou"></span>, road IoU
+      <span data-n="ex_pr_vlcsnap_2020_04_12_02h34m20s408_jpg_road"></span>.
+      <span class="legend-sw" style="background:#0072B2"></span>road
+      <span class="legend-sw" style="background:#E69F00"></span>pothole</figcaption>
+  </figure>
+
+  <div class="cover-label">Contents</div>
+  <ol class="toc">
+    <li><a href="#summary"><span>2</span>Summary</a></li>
+    <li><a href="#timeline"><span>3</span>Timeline by week</a></li>
+    <li><a href="#data"><span>4</span>Data</a></li>
+    <li><a href="#model"><span>5</span>Model and training settings</a></li>
+    <li><a href="#weeks"><span>6</span>Results by week</a></li>
+    <li><a href="#errors"><span>7</span>Error analysis</a></li>
+    <li><a href="#limits"><span>8</span>Limitations and next steps</a></li>
+    <li><a href="#appendix"><span>9</span>Appendix: settings, files, commands, number sources</a></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 2. SUMMARY -->
+<section id="summary" class="page-break">
+  <h2>2. Summary</h2>
+  <p>The project trains a small instance segmentation model for two classes, <i>road</i> and
+    <i>pothole</i>, and ships it as a Python package that runs on a CPU with ONNX Runtime alone.
+    Test numbers come from one pass over the test split after the model was chosen on val.
+    Everything else is measured on val.</p>
+  <table>
+    <tr><th style="width:24%">Built</th><th>Found</th><th class="r" style="width:22%">Key number</th></tr>
+    <tr><td>Merged dataset from 3 public sets</td>
+      <td>Near-duplicates are common in video-based sets. They were removed before a split grouped by video.</td>
+      <td class="r"><span data-n="dup_removed"></span> of <span data-n="curated_total"></span> removed;
+        <span data-n="n_total"></span> kept</td></tr>
+    <tr><td>Leakage experiment</td>
+      <td>A naive merge (duplicates kept, random split) reports a higher test score but is not more accurate.</td>
+      <td class="r">+<span data-n="leak_gap"></span> mAP50 (<span data-n="leak_gap_pct"></span>) inflation</td></tr>
+    <tr class="hl"><td>Nano model (YOLO26n-seg, 640 px)</td>
+      <td>Test matches val, so choosing on val did not overfit.</td>
+      <td class="r">pothole mAP50 <span data-n="test_640_pothole_map50"></span>, mAP50-95 <span data-n="test_640_pothole_map50_95"></span></td></tr>
+    <tr><td>Three tuning runs</td>
+      <td>Small model, 150 epochs and stronger zoom-out all scored within 0.01 of the baseline. With one seed per run, that is too small to count.</td>
+      <td class="r">Δ <span data-n="delta_small"></span> / <span data-n="delta_tune1"></span> / <span data-n="delta_tune2"></span></td></tr>
+    <tr><td>ONNX export + package decoder</td>
+      <td>The package reproduces Ultralytics' masks on the same ONNX file.</td>
+      <td class="r">mean mask IoU <span data-n="chk_mean_iou"></span> on <span data-n="chk_frames"></span> frames</td></tr>
+    <tr><td>Road mask with potholes filled in</td>
+      <td>Labels draw road over potholes. Filling predicted potholes into the road raises road IoU; the CIs do not overlap.</td>
+      <td class="r"><span data-n="pix_road_iou_mean"></span> → <span data-n="pix_road_iou_mean_fill"></span></td></tr>
+    <tr><td>ByteTrack in numpy</td>
+      <td>No ID switches on synthetic clips. A new pothole waits one frame for its ID, so coverage is below the detector's.</td>
+      <td class="r">coverage <span data-n="trk_dashcam_cov"></span> (detector <span data-n="trk_dashcam_det"></span>)</td></tr>
+    <tr><td>Benchmark (Mac M1, CPU)</td>
+      <td>The 15 FPS target is met at 640 px. Inference is most of the time.</td>
+      <td class="r"><span data-n="fps_640"></span> / <span data-n="fps_480"></span> / <span data-n="fps_320"></span> FPS at 640 / 480 / 320</td></tr>
+  </table>
+
+  <div class="box">
+    <h3>What this report does not show</h3>
+    <ul>
+      <li><b>Run-to-run noise.</b> Every training run used one seed. There are no seed repeats, so differences between runs smaller than about 0.01 mAP are not treated as real.</li>
+      <li><b>Confidence intervals for mAP.</b> Ultralytics reports mAP as one number per split. CIs are given only for pixel metrics on val (bootstrap over images). Images from the same video are not independent, so these intervals are probably too narrow.</li>
+      <li><b>Real tracking accuracy.</b> Tracking was measured on synthetic clips made by warping still val images, not on labelled video.</li>
+      <li><b>Speed on other hardware.</b> Speed was measured on one machine (Mac M1). CoreML numbers are shown for reference only; their masks were not checked against Ultralytics.</li>
+      <li><b>Top-down (drone) views, night, rain and snow at scale.</b> The training data is ground-level photos and dashcam frames.</li>
+      <li><b>Pothole depth or real-world size</b> on dashcam frames. Area is in pixels or as a share of the frame.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 3. TIMELINE -->
+<section id="timeline">
+  <h2>3. Timeline by week</h2>
+  <p>The plan gave five part-time weeks (Nov 17 – Dec 21). Work dates below come from the git
+    history. The release was made on Nov 28, ahead of plan.</p>
+  <table>
+    <tr><th style="width:9%">Week</th><th style="width:15%">Work dates</th><th>Main work</th><th style="width:30%">Output</th></tr>
+    <tr><td>1</td><td>Nov 17–18</td><td>Repo, frozen API types, CI; survey of public datasets and keep/drop decision per source</td><td><code>docs/datasets.md</code>, data rules</td></tr>
+    <tr><td>2</td><td>Nov 24–25</td><td>Merge, perceptual-hash de-duplication, grouped split, road pseudo-labels, sanity, road-teacher and baseline runs</td><td><code>merged-v1</code>, baseline model</td></tr>
+    <tr><td>3</td><td>Nov 26</td><td>Small model, two tuning runs, naive-merge run, failure analysis, single test pass</td><td><code>docs/results.md</code>, <code>docs/failures.md</code></td></tr>
+    <tr><td>4</td><td>Nov 27</td><td>ONNX export, package decoder checked against Ultralytics, mask clean-up, numpy ByteTrack</td><td>package, <span data-n="chk_frames"></span>-frame parity check</td></tr>
+    <tr><td>5</td><td>Nov 27–28</td><td>Demo app and GIF, per-stage benchmark and speed fix, README, clean-install test</td><td>tag <code>v1.0</code></td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ 4. DATA -->
+<section id="data">
+  <h2>4. Data</h2>
+  <h3>Sources</h3>
+  <p>There are three public Roboflow Universe datasets, all CC BY 4.0. Per-source decisions are in <code>docs/datasets.md</code>.</p>
+  <table>
+    <tr><th>Source</th><th class="r">Original images</th><th class="r">Dropped by merge rules</th><th class="r">Near-duplicates removed</th><th class="r">Kept</th></tr>
+    <tr><td>Potholes and Roads Instance Seg. (v1)</td><td class="r" data-n="src_pr_orig"></td><td class="r" data-n="src_pr_rules"></td><td class="r" data-n="src_pr_dup"></td><td class="r" data-n="src_pr_kept"></td></tr>
+    <tr><td>road segmentation, university-evipv (v2)</td><td class="r" data-n="src_rs_orig"></td><td class="r" data-n="src_rs_rules"></td><td class="r" data-n="src_rs_dup"></td><td class="r" data-n="src_rs_kept"></td></tr>
+    <tr><td>Pothole Segmentation, GNSoft2 (v2)</td><td class="r" data-n="src_gn_orig"></td><td class="r" data-n="src_gn_rules"></td><td class="r" data-n="src_gn_dup"></td><td class="r" data-n="src_gn_kept"></td></tr>
+    <tr class="hl"><td><b>Total</b></td><td class="r" data-n="src_total_orig"></td><td class="r" data-n="src_total_rules"></td><td class="r" data-n="dup_removed"></td><td class="r" data-n="dedup_kept"></td></tr>
+  </table>
+  <p>Merge rules: <span data-n="box_only_dropped"></span> images with box-only pothole labels were dropped. Ultralytics silently ignores polygons when a dataset mixes boxes and polygons.
+    <span data-n="dji_excluded"></span> top-down <code>DJI_*</code> frames were held back for the drone project.
+    Non-target labels were deleted (<span data-n="deleted_vehicle"></span> vehicle, <span data-n="deleted_sewer"></span> sewer,
+    <span data-n="deleted_manhole"></span> manhole).</p>
+
+  <h3>Splits and leakage control</h3>
+  <ul>
+    <li><b>De-duplication before the split:</b> image pairs with a dHash Hamming distance of at most
+      <span data-n="dedup_remove_max"></span> are copies of the same video moment; one copy is kept.</li>
+    <li><b>Grouping:</b> images from the same video, plus near-duplicates within one dataset (distance ≤
+      <span data-n="dedup_link_max"></span>), form <span data-n="groups"></span> groups. The largest has
+      <span data-n="largest_group"></span> images. A group never spans two splits.</li>
+    <li><b>Seeded split</b> (seed <span data-n="seed_split"></span>) by group. Test was used only for the final evaluation.</li>
+  </ul>
+  <table>
+    <tr><th>Split</th><th class="r">Target share</th><th class="r">Images</th><th class="r">Images with hand-drawn road</th></tr>
+    <tr><td>train</td><td class="r" data-n="share_train"></td><td class="r" data-n="n_train"></td><td class="r" data-n="real_road_train"></td></tr>
+    <tr><td>val</td><td class="r" data-n="share_val"></td><td class="r" data-n="n_val"></td><td class="r" data-n="real_road_val"></td></tr>
+    <tr><td>test</td><td class="r" data-n="share_test"></td><td class="r" data-n="n_test"></td><td class="r" data-n="real_road_test"></td></tr>
+  </table>
+
+  <h3>Label quality</h3>
+  <ul>
+    <li><b>Road on the pothole-only set is a pseudo-label.</b> A road model trained on the hand-labelled images drew road on
+      <span data-n="pseudo_n"></span> train and val images. Each was checked by eye, and <span data-n="pseudo_rejected"></span> were rejected.
+      Road metrics use only hand-labelled images.</li>
+    <li><span data-n="offroad_dropped"></span> pothole labels that lay outside the road were dropped.</li>
+    <li>Known label errors remain: cracks labelled as potholes in one set, and a few vehicles or dashboards labelled as potholes (Section 7).</li>
+  </ul>
+
+  <h3>Class balance</h3>
+  <p>Potholes are a small share of each image. On images with hand-drawn road, road covers <span data-n="road_frac"></span> of the
+    image on average, while potholes cover <span data-n="pothole_frac"></span> (curated pool). On val, pothole pixels are
+    <span data-n="val_pothole_px"></span> of all pixels. <span data-n="no_pothole_images"></span> curated images have no pothole.
+    This is why pixel accuracy is not reported: predicting "no pothole" everywhere would already score <span data-n="trivial_acc"></span> on val pothole pixels.</p>
+</section>
+
+<!-- ============================================================ 5. MODEL -->
+<section id="model">
+  <h2>5. Model and training settings</h2>
+  <p>The model is YOLO26n-seg (<span data-n="arg_model"></span>), fine-tuned from COCO weights on Google Colab (T4 GPU) with Ultralytics 8.4.211.
+    Almost all settings are Ultralytics defaults. Three changes were tried, and none beat the defaults by more than run-to-run noise.</p>
+  <table>
+    <tr><th>Setting</th><th class="r">Final (baseline)</th><th>Default?</th><th>Tried instead → result (val pothole mAP50-95)</th></tr>
+    <tr><td>Model size</td><td class="r">nano</td><td>choice</td><td><span data-n="small_model"></span> → Δ <span data-n="delta_small"></span>; larger model, no gain</td></tr>
+    <tr><td>Epochs</td><td class="r" data-n="arg_epochs"></td><td>default</td><td><span data-n="tune1_epochs"></span> → Δ <span data-n="delta_tune1"></span></td></tr>
+    <tr><td>Zoom-out augmentation (<code>scale</code>)</td><td class="r" data-n="arg_scale"></td><td>default</td><td><span data-n="tune2_scale"></span> → Δ <span data-n="delta_tune2"></span></td></tr>
+    <tr><td>Input size</td><td class="r" data-n="arg_imgsz"></td><td>default</td><td>480 and 320 at inference only (Section 6, week 3)</td></tr>
+    <tr><td>Batch size</td><td class="r" data-n="arg_batch"></td><td>default</td><td>–</td></tr>
+    <tr><td>Optimizer, lr0, lrf</td><td class="r"><span data-n="arg_optimizer"></span>, <span data-n="arg_lr0"></span>, <span data-n="arg_lrf"></span></td><td>default</td><td>–</td></tr>
+    <tr><td>Mosaic, closed for last N epochs</td><td class="r"><span data-n="arg_mosaic"></span>, <span data-n="arg_close_mosaic"></span></td><td>default</td><td>–</td></tr>
+    <tr><td>Flips (left-right, up-down)</td><td class="r"><span data-n="arg_fliplr"></span>, <span data-n="arg_flipud"></span></td><td>default</td><td>up-down kept off: road is always at the bottom</td></tr>
+    <tr><td>Early-stop patience</td><td class="r" data-n="arg_patience"></td><td>set (default 100)</td><td>never triggered</td></tr>
+    <tr><td>Seed</td><td class="r" data-n="arg_seed"></td><td>default, deterministic</td><td>one seed per run</td></tr>
+  </table>
+  <p>Why stay at the defaults: the three changes aimed at the main error (tiny and distant potholes), and all landed within 0.01.
+    Section 7 shows that these errors come from too few pixels per pothole and from label noise, which hyper-parameters do not fix.</p>
+</section>
+
+<!-- ============================================================ 6. WEEKS -->
+<section id="weeks">
+  <h2>6. Results by week</h2>
+
+  <h3>Weeks 1–2 · Data: what the merge kept</h3>
+  <figure>
+    <img src="../figures/data_funnel.svg" alt="Bar chart of images kept, duplicates removed and dropped per source">
+    <figcaption><b>Images per source.</b> Kept (blue), near-duplicates removed (dark grey), dropped by merge rules (light grey). Source: <code>docs/runs/dataset/curated_report.json</code>.</figcaption>
+  </figure>
+  <ul class="find">
+    <li>GNSoft2 is made of video frames: <span data-n="src_gn_dup"></span> of its <span data-n="src_gn_orig"></span> images were near-duplicates. Without removing them, copies of one moment would land in train and test.</li>
+    <li>Potholes and Roads lost <span data-n="box_only_dropped"></span> images that had boxes but no masks. Keeping them would have made Ultralytics drop every polygon.</li>
+  </ul>
+
+  <h3>Week 2 · Baseline training</h3>
+  <figure>
+    <img src="../figures/training_curves.svg" alt="Line chart of val mask mAP50-95 per epoch for four runs">
+    <figcaption><b>Val mask mAP50-95 per epoch, both classes</b>, as logged by Ultralytics during training. Baseline in blue. Source: <code>docs/runs/*/results.csv</code>.</figcaption>
+  </figure>
+  <ul class="find">
+    <li>Baseline on val: pothole mask mAP50 <span data-n="val_baseline_pothole_map50"></span>, mAP50-95 <span data-n="val_baseline_pothole_map50_95"></span>;
+      road mAP50-95 <span data-n="val_baseline_road_map50_95"></span>. Best epoch <span data-n="best_epoch_baseline"></span> of <span data-n="arg_epochs"></span>;
+      <span data-n="hours_baseline"></span> h on a T4.</li>
+    <li>The road model trained on hand-labelled road only scored <span data-n="val_teacher_road_map50_95"></span> road mAP50-95 on the same val images. The baseline, trained with pseudo-labelled road too, scored <span data-n="val_baseline_road_map50_95"></span>, so pseudo-labels did not hurt road accuracy.</li>
+  </ul>
+
+  <h3>Week 3 · Tuning, leakage and the test pass</h3>
+  <figure class="narrow">
+    <img src="../figures/run_comparison.svg" alt="Dot plot of val pothole mAP50-95 for four runs">
+    <figcaption><b>Val pothole mAP50-95 per run.</b> The shaded band is baseline ± 0.01, the size of difference this report treats as noise. Source: <code>docs/runs/*/summary.json</code>.</figcaption>
+  </figure>
+  <figure class="narrow">
+    <img src="../figures/leakage.svg" alt="Bar chart of naive and de-duplicated models on test">
+    <figcaption><b>Leakage.</b> The same naive model scored on its own leaky test split and on the clean test split, next to the de-duplicated baseline. Source: <code>docs/runs/naive/eval_test*.json</code>, <code>docs/runs/baseline/eval_test.json</code>.</figcaption>
+  </figure>
+  <ul class="find">
+    <li>No tuning run beat the baseline: differences were <span data-n="delta_small"></span>, <span data-n="delta_tune1"></span> and <span data-n="delta_tune2"></span>. Each run is one seed, so these are within noise. The nano model stays, because the small one needs more compute per frame for no measurable gain.</li>
+    <li>The naive merge scores <span data-n="naive_own_map50"></span> mAP50 on its own split, but <span data-n="naive_clean_map50"></span> on the clean test, the same as the baseline (<span data-n="test_640_pothole_map50"></span>, difference <span data-n="naive_vs_base"></span>). The duplicates inflate the reported score by <span data-n="leak_gap"></span> (<span data-n="leak_gap_pct"></span>) and add no accuracy.</li>
+    <li>On the test split, opened once on <span data-n="test_date"></span>: smaller inputs lose pothole accuracy but keep road accuracy.</li>
+  </ul>
+  <table>
+    <tr><th>Input size (test split)</th><th class="r">Pothole mAP50</th><th class="r">Pothole mAP50-95</th><th class="r">Road mAP50-95</th><th class="r">Val pothole mAP50</th><th class="r">Mac CPU FPS</th></tr>
+    <tr class="hl"><td>640 px</td><td class="r" data-n="test_640_pothole_map50"></td><td class="r" data-n="test_640_pothole_map50_95"></td><td class="r" data-n="test_640_road_map50_95"></td><td class="r" data-n="valsz_640_pothole_map50"></td><td class="r" data-n="fps_640"></td></tr>
+    <tr><td>480 px</td><td class="r" data-n="test_480_pothole_map50"></td><td class="r" data-n="test_480_pothole_map50_95"></td><td class="r" data-n="test_480_road_map50_95"></td><td class="r" data-n="valsz_480_pothole_map50"></td><td class="r" data-n="fps_480"></td></tr>
+    <tr><td>320 px</td><td class="r" data-n="test_320_pothole_map50"></td><td class="r" data-n="test_320_pothole_map50_95"></td><td class="r" data-n="test_320_road_map50_95"></td><td class="r" data-n="valsz_320_pothole_map50"></td><td class="r" data-n="fps_320"></td></tr>
+  </table>
+
+  <h3>Week 4 · Export, package and tracker</h3>
+  <figure>
+    <img src="../figures/tracker.svg" alt="Bar chart of tracker coverage on synthetic clips">
+    <figcaption><b>Tracker coverage on synthetic clips</b>: share of frames where a visible labelled pothole has a tracked pothole (box IoU ≥ 0.3).
+      Dashcam: <span data-n="trk_dashcam_clips"></span> clips × <span data-n="trk_dashcam_frames"></span> frames, zoom towards the horizon. Drone: <span data-n="trk_drone_clips"></span> × <span data-n="trk_drone_frames"></span> frames at
+      <span data-n="trk_drone_rate"></span> Hz, panning. Made from val images. Source: <code>docs/runs/baseline/track_sim_*.json</code>.</figcaption>
+  </figure>
+  <ul class="find">
+    <li>Zero ID switches in both modes (<span data-n="trk_dashcam_gt"></span> and <span data-n="trk_drone_gt"></span> labelled tracks), with <span data-n="trk_dashcam_false"></span> and <span data-n="trk_drone_false"></span> false tracks. Coverage is below the detector alone because a new pothole gets its ID on its second frame.</li>
+    <li>The ONNX export loses nothing measurable. On val at 640 px, ONNX scores pothole mAP50 <span data-n="onnx_640_pothole_map50"></span>. The small gap to <span data-n="val_baseline_pothole_map50"></span> above comes from square vs rectangular padding during validation (<code>docs/results.md</code>).</li>
+  </ul>
+  <table>
+    <tr><th>Package <code>Segmenter</code> compared with</th><th class="r">Potholes matched</th><th class="r">Mean / min mask IoU</th><th class="r">Max score diff</th><th class="r">Mean road IoU</th></tr>
+    <tr class="hl"><td>Ultralytics, same ONNX file (<span data-n="chk_frames"></span> frames: <span data-n="chk_images"></span> val images × 4 shapes)</td><td class="r" data-n="chk_matched"></td><td class="r"><span data-n="chk_mean_iou"></span> / <span data-n="chk_min_iou"></span></td><td class="r" data-n="chk_score_diff"></td><td class="r" data-n="chk_road_iou"></td></tr>
+    <tr><td>Ultralytics, PyTorch weights (different letterbox on non-square frames)</td><td class="r">–</td><td class="r"><span data-n="chk_pt_mean_iou"></span> / –</td><td class="r">–</td><td class="r">–</td></tr>
+  </table>
+
+  <h3>Week 5 · Speed</h3>
+  <figure>
+    <img src="../figures/speed.svg" alt="Stacked bar chart of median latency per stage at three input sizes">
+    <figcaption><b>Median latency per frame by stage</b> on <span data-n="bench_cpu"></span> (<span data-n="bench_cores"></span> cores), ONNX Runtime <span data-n="bench_ort"></span>, CPU provider,
+      <span data-n="bench_frames"></span> frames of a <span data-n="bench_w"></span>×<span data-n="bench_h"></span> road video after <span data-n="bench_warmup"></span> warm-up frames. Source: <code>docs/runs/benchmark_mac-m1.json</code>.</figcaption>
+  </figure>
+  <ul class="find">
+    <li>At 640 px the full pipeline takes <span data-n="ms_640"></span> ms (median; 90th percentile <span data-n="p90_640"></span> ms), so <span data-n="fps_640"></span> FPS. Inference is <span data-n="infer_share_640"></span> of it; mask decoding is <span data-n="ms_640_postprocess"></span> ms.</li>
+    <li>The CoreML provider runs at <span data-n="cml_fps_640"></span> FPS at 640 px on the same Mac. That figure is for reference only: CoreML masks were not checked against Ultralytics.</li>
+    <li>Only one machine was measured. Speed on other CPUs is unknown.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 7. ERRORS -->
+<section id="errors">
+  <h2>7. Error analysis</h2>
+  <p>All numbers here are on val (<span data-n="pix_images"></span> images). A predicted pothole (confidence ≥ <span data-n="fail_conf"></span>) counts as found when its mask
+    overlaps a labelled pothole at IoU ≥ <span data-n="fail_iou"></span>.</p>
+  <figure class="narrow">
+    <img src="../figures/recall_by_size.svg" alt="Bar chart of pothole recall by size">
+    <figcaption><b>Recall by pothole size</b> (share of image). Source: <code>docs/runs/baseline/failures_val.json</code>.</figcaption>
+  </figure>
+
+      <table>
+        <tr><th>Val, 640 px</th><th class="r">Value</th><th class="r">95% CI</th></tr>
+        <tr><td>Pothole precision / recall</td><td class="r"><span data-n="fail_precision"></span> / <span data-n="fail_recall"></span></td><td class="r">–</td></tr>
+        <tr><td>Labels found / missed / false</td><td class="r"><span data-n="fail_found"></span> / <span data-n="fail_missed"></span> / <span data-n="fail_false"></span></td><td class="r">–</td></tr>
+        <tr><td>Pothole Dice, pooled pixels</td><td class="r" data-n="pix_pothole_dice_pooled"></td><td class="r"><span data-n="pix_pothole_dice_pooled_lo"></span>–<span data-n="pix_pothole_dice_pooled_hi"></span></td></tr>
+        <tr><td>Pothole IoU, pooled pixels</td><td class="r" data-n="pix_pothole_iou_pooled"></td><td class="r"><span data-n="pix_pothole_iou_pooled_lo"></span>–<span data-n="pix_pothole_iou_pooled_hi"></span></td></tr>
+        <tr><td>Pothole IoU, mean per image</td><td class="r" data-n="pix_pothole_iou_mean_per_image"></td><td class="r"><span data-n="pix_pothole_iou_mean_per_image_lo"></span>–<span data-n="pix_pothole_iou_mean_per_image_hi"></span></td></tr>
+        <tr><td>Road IoU, road mask only</td><td class="r" data-n="pix_road_iou_mean"></td><td class="r"><span data-n="pix_road_iou_mean_lo"></span>–<span data-n="pix_road_iou_mean_hi"></span></td></tr>
+        <tr class="hl"><td>Road IoU, potholes filled (shipped)</td><td class="r" data-n="pix_road_iou_mean_fill"></td><td class="r"><span data-n="pix_road_iou_mean_fill_lo"></span>–<span data-n="pix_road_iou_mean_fill_hi"></span></td></tr>
+      </table>
+      <p class="small">Bootstrap: <span data-n="pix_resamples"></span> resamples of images, seeded. Images from the same video are not independent, so the intervals are probably too narrow.</p>
+  <ul class="find">
+    <li><b>Small potholes are the main miss.</b> Recall is <span data-n="rec_tiny"></span> for potholes under 0.1% of the image (<span data-n="rec_tiny_n"></span> labels) and <span data-n="rec_large"></span> for large ones.</li>
+    <li>Found potholes match their labels at a mean mask IoU of <span data-n="fail_mean_matched_iou"></span>, so area and severity are rough estimates.</li>
+  </ul>
+
+  <h3>Causes of the <span data-n="cause_total"></span> worst pothole images</h3>
+  <table>
+    <tr><th>Cause (judged by eye)</th><th class="r">Images</th><th>What happens</th></tr>
+    <tr><td>Distant potholes</td><td class="r" data-n="cause_distant"></td><td>A few pixels wide: missed, or found but shifted so IoU &lt; 0.5</td></tr>
+    <tr><td>Cracks</td><td class="r" data-n="cause_crack"></td><td>Long cracks are labelled as potholes in one source; the model splits or skips them</td></tr>
+    <tr><td>Label errors</td><td class="r" data-n="cause_label_error"></td><td>Truck wheel, cones and a dashboard labelled as potholes; unlabelled broken asphalt</td></tr>
+    <tr><td>Faint or partial</td><td class="r" data-n="cause_other"></td><td>Shallow damage with little contrast; a close-up only partly covered</td></tr>
+    <tr><td>Water-filled</td><td class="r" data-n="cause_puddle"></td><td>Reflections of the sky; far ones missed</td></tr>
+    <tr><td>Patched asphalt</td><td class="r" data-n="cause_patch"></td><td>Pothole edge is ambiguous</td></tr>
+    <tr><td>Dense cluster</td><td class="r" data-n="cause_small"></td><td>Neighbouring potholes merge or split differently from the labels</td></tr>
+  </table>
+  <p>Shadows were named as a risk in the plan, but no shadow case appeared among the worst images. Shadows were not measured separately, so this report makes no claim about them.
+    The <span data-n="road_cases"></span> worst road images were all close-ups where the road mask stopped at the pothole edge. Filling potholes into the road fixes that case.</p>
+
+  <h3>Examples (val)</h3>
+  <figure>
+    <div class="panel-head"><div>image</div><div>hand labels</div><div>prediction</div></div>
+    <img src="../figures/examples/pr_G0267328_jpg.jpg" alt="Distant potholes missed">
+    <figcaption><b>Distant.</b> Five small potholes far ahead; the model finds one and also marks a patch on the right edge. Pothole IoU <span data-n="ex_pr_G0267328_jpg_iou"></span>.</figcaption>
+  </figure>
+  <figure>
+    <img src="../figures/examples/rs_Norway_007210_jpg.jpg" alt="Wet road with a false pothole off the road">
+    <figcaption><b>Wet road and road edges.</b> A puddle in a car park beside the road is called a pothole, and the car park is called road. Road IoU <span data-n="ex_rs_Norway_007210_jpg_road"></span>.</figcaption>
+  </figure>
+  <figure>
+    <img src="../figures/examples/gn_ys_057_png_jpg.jpg" alt="Crack labelled as pothole">
+    <figcaption><b>Crack.</b> The label covers the whole crack; the model marks only the two deepest holes. Pothole IoU <span data-n="ex_gn_ys_057_png_jpg_iou"></span>.</figcaption>
+  </figure>
+  <figure>
+    <img src="../figures/examples/gn_ys_003_png_jpg.jpg" alt="Patched asphalt missed">
+    <figcaption><b>Patched asphalt.</b> Sunken patches at the kerb are labelled; the model marks broken material at the edge instead. Pothole IoU <span data-n="ex_gn_ys_003_png_jpg_iou"></span>.</figcaption>
+  </figure>
+  <figure>
+    <img src="../figures/examples/pr_img-401_jpg.jpg" alt="Road edge disagreement">
+    <figcaption><b>Road edge.</b> Gravel next to the asphalt is labelled as road but predicted as a gap; the pothole itself is found. Road IoU <span data-n="ex_pr_img_401_jpg_road"></span>, pothole IoU <span data-n="ex_pr_img_401_jpg_iou"></span>.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ 8. LIMITS -->
+<section id="limits">
+  <h2>8. Limitations and next steps</h2>
+  <table>
+    <tr><th style="width:38%">Limitation</th><th>Consequence</th></tr>
+    <tr><td>Tiny and distant potholes are often missed (recall <span data-n="rec_tiny"></span> under 0.1% of the image)</td><td>Single-frame counts are low. On video, potholes are usually picked up as the car gets closer, but this was not measured on labelled video.</td></tr>
+    <tr><td>Mask edges match labels at IoU <span data-n="fail_mean_matched_iou"></span></td><td>Area and severity are estimates. On dashcam video, severity reflects size in the frame, not in metres.</td></tr>
+    <tr><td>Water, cracks and patches are confused with potholes, both ways</td><td>False alarms on wet roads; missed water-filled potholes.</td></tr>
+    <tr><td>Some training and val labels are wrong (cracks, vehicles)</td><td>Val scores slightly understate the model; the model also learns some wrong patterns.</td></tr>
+    <tr><td>Potholes outside the road are not filtered</td><td>A puddle in a car park can be reported (Section 7).</td></tr>
+    <tr><td>One training seed per run; no CI for mAP</td><td>Differences under about 0.01 mAP cannot be ranked.</td></tr>
+    <tr><td>Speed measured on one Mac only</td><td>The FPS figures do not carry over to other CPUs.</td></tr>
+    <tr><td>Tracking checked on synthetic clips only</td><td>Real motion blur, lighting change and occlusion are not covered.</td></tr>
+    <tr><td>No top-down training images</td><td>Not usable for the drone project as is.</td></tr>
+  </table>
+  <h3>Next steps</h3>
+  <ul>
+    <li><b>v1.1 (drone project):</b> fine-tune on top-down frames. The held-back <code>DJI_*</code> and UAV images form its test set.</li>
+    <li><b>Label audit</b> of the crack and vehicle cases, then retrain. This is the cheapest likely gain.</li>
+    <li><b>Seed repeats</b> (three seeds for the baseline) to measure run-to-run noise.</li>
+    <li><b>A short labelled dashcam clip</b> to measure tracking and per-pothole recall on real video.</li>
+    <li>Small package fixes, deferred: drop potholes not on the road, and scale label size with the frame.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 9. APPENDIX -->
+<section id="appendix">
+  <h2>9. Appendix</h2>
+  <h3>A. Final run-time settings (<code>configs/pipeline.yaml</code>)</h3>
+  <table>
+    <tr><th>Setting</th><th class="r">Value</th><th>Setting</th><th class="r">Value</th></tr>
+    <tr><td>Confidence threshold</td><td class="r" data-n="cfg_segmenter_conf"></td><td>Tracker start score</td><td class="r" data-n="cfg_tracker_track_thresh"></td></tr>
+    <tr><td>NMS IoU</td><td class="r" data-n="cfg_segmenter_iou"></td><td>Frames before an ID</td><td class="r" data-n="cfg_tracker_min_hits"></td></tr>
+    <tr><td>Mask threshold</td><td class="r" data-n="cfg_segmenter_mask_threshold"></td><td>Match IoU (high / low score)</td><td class="r"><span data-n="cfg_tracker_match_iou"></span> / <span data-n="cfg_tracker_low_match_iou"></span></td></tr>
+    <tr><td>Mask clean-up: keep parts ≥ × largest</td><td class="r" data-n="cfg_postprocess_min_part"></td><td>Keep a lost track (s)</td><td class="r" data-n="cfg_tracker_lost_seconds"></td></tr>
+    <tr><td>Severity bins, share of frame</td><td class="r"><span data-n="cfg_severity_frac_0"></span> / <span data-n="cfg_severity_frac_1"></span></td><td>Match box buffer</td><td class="r" data-n="cfg_tracker_match_buffer"></td></tr>
+    <tr><td>Severity bins, m² (top-down only)</td><td class="r"><span data-n="cfg_severity_m2_0"></span> / <span data-n="cfg_severity_m2_1"></span></td><td></td><td></td></tr>
+  </table>
+
+  <h3>B. File layout</h3>
+<pre>road_pothole_seg/        the package (numpy, opencv-python, onnxruntime only)
+apps/                    run_video.py (overlay + CSV), make_demo.py (GIF)
+benchmarks/              fps.py (latency per stage), track_sim.py (tracker check)
+training/scripts/        merge, dedup, split, train, evaluate, failures, export, pixel_eval
+scripts/make_figures.py  this report's charts and numbers (reads docs/runs/ only)
+configs/                 pipeline.yaml (run time), train / merge / export / eval settings
+docs/runs/               saved results: per-run summaries, evaluations, benchmarks, data reports
+docs/report/             report.html, numbers.js / numbers.json (generated), build.sh</pre>
+
+  <h3>C. Commands to reproduce</h3>
+<pre># data (Mac): merge, de-duplicate, split (writes data/curated-v1, data/merged-v1-base)
+python -m training.scripts.merge_datasets
+python -m training.scripts.dedup gallery
+python -m training.scripts.dedup apply
+python -m training.scripts.split_dataset --zip
+# road teacher and pseudo-labels (Colab notebooks train_colab / pseudo_label_colab, then Mac)
+python -m training.scripts.train --profile teacher \
+    --data-root /content/merged-v1-base --out &lt;drive&gt;/runs
+python -m training.scripts.pseudo_label predict \
+    --weights &lt;drive&gt;/runs/teacher/weights/best.pt ...
+python -m training.scripts.pseudo_label review
+python -m training.scripts.pseudo_label build          # writes data/merged-v1
+# training (Colab, train_colab.ipynb); other profiles: small, tune1, tune2, naive
+python -m training.scripts.train --profile baseline \
+    --data-root /content/merged-v1 --out &lt;drive&gt;/runs
+# evaluation (Colab, evaluate_colab.ipynb): val at three sizes, then test once
+python -m training.scripts.evaluate --weights &lt;drive&gt;/runs/baseline/weights/best.pt \
+    --data-root /content/merged-v1 --out &lt;drive&gt;/runs/baseline/eval --split val
+python -m training.scripts.evaluate ... --split test --final
+python -m training.scripts.failures --run baseline       # Mac
+# export and package checks (Mac)
+python -m training.scripts.export_onnx --weights models/baseline.pt
+python -m training.scripts.check_onnx --onnx models/baseline-640.onnx \
+    --pt models/baseline.pt
+python -m training.scripts.pixel_eval
+python -m benchmarks.track_sim dashcam --out docs/runs/baseline/track_sim_dashcam.json
+python -m benchmarks.track_sim drone --out docs/runs/baseline/track_sim_drone.json
+python -m benchmarks.fps --source road.mp4 --name mac-m1
+# this report: figures + numbers, then the PDF
+docs/report/build.sh</pre>
+  <p class="small"><code>&lt;drive&gt;</code> is the project folder on Google Drive. <code>...</code> stands for arguments the notebook fills in; each script's <code>--help</code> lists them.</p>
+
+  <h3>D. Where the headline numbers come from</h3>
+  <p class="small">Generated from <code>docs/report/numbers.json</code>. All <span id="n-count"></span> numbers in this report, with their sources, are in that file.</p>
+  <table id="sources" class="long"><tr><th style="width:36%">Number</th><th class="r" style="width:12%">Value</th><th>Source file → key</th></tr></table>
+</section>
+
+</main>
+<script>
+(function () {
+  var N = window.NUMBERS || {}, S = window.SOURCES || {}, missing = [];
+  document.querySelectorAll("[data-n]").forEach(function (el) {
+    var k = el.getAttribute("data-n");
+    if (k in N) { el.textContent = N[k]; el.classList.add("n"); }
+    else { el.textContent = "?" + k; el.classList.add("missing"); missing.push(k); }
+  });
+  var headline = [
+    ["Pothole mask mAP50, test, 640 px", "test_640_pothole_map50"],
+    ["Pothole mask mAP50-95, test, 640 px", "test_640_pothole_map50_95"],
+    ["Road mask mAP50-95, test, 640 px", "test_640_road_map50_95"],
+    ["Pothole Dice, val (pooled pixels)", "pix_pothole_dice_pooled"],
+    ["Pothole Dice 95% CI, lower", "pix_pothole_dice_pooled_lo"],
+    ["Road IoU, val, potholes filled", "pix_road_iou_mean_fill"],
+    ["Road IoU, val, road mask only", "pix_road_iou_mean"],
+    ["FPS, 640 px, Mac M1 CPU", "fps_640"],
+    ["Median latency, 640 px (ms)", "ms_640"],
+    ["Near-duplicates removed", "dup_removed"],
+    ["Images after merge", "n_total"],
+    ["Leakage inflation, mAP50", "leak_gap"],
+    ["Naive model on clean test, mAP50", "naive_clean_map50"],
+    ["Tuning: small − baseline, val mAP50-95", "delta_small"],
+    ["Package vs Ultralytics, mean mask IoU", "chk_mean_iou"],
+    ["Tracker coverage, dashcam", "trk_dashcam_cov"],
+    ["Tracker ID switches, dashcam", "trk_dashcam_switches"],
+    ["Recall, tiny potholes, val", "rec_tiny"],
+    ["Mean mask IoU of found potholes, val", "fail_mean_matched_iou"]
+  ];
+  var t = document.getElementById("sources");
+  headline.forEach(function (h) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td></td><td class='r n'></td><td><code></code></td>";
+    tr.children[0].textContent = h[0];
+    tr.children[1].textContent = (h[1] in N) ? N[h[1]] : "?" + h[1];
+    tr.children[2].firstChild.textContent = S[h[1]] || "missing";
+    if (!(h[1] in N)) missing.push(h[1]);
+    t.appendChild(tr);
+  });
+  document.getElementById("n-count").textContent = Object.keys(N).length;
+  document.documentElement.setAttribute("data-missing", missing.join(","));
+  if (missing.length) console.error("missing numbers: " + missing.join(", "));
+})();
+</script>
+</body>
+</html>

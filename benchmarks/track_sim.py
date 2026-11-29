@@ -11,12 +11,13 @@ Static photos have no blur or lighting change, so real video will score lower.
 
 Usage:
     python -m benchmarks.track_sim dashcam
-    python -m benchmarks.track_sim drone
+    python -m benchmarks.track_sim drone --out docs/runs/baseline/track_sim_drone.json
 """
 
+import argparse
 import itertools
+import json
 import random
-import sys
 from pathlib import Path
 
 import cv2
@@ -133,21 +134,49 @@ def detector_coverage(data):
     return cov / vis
 
 
-if __name__ == "__main__":
-    mode = sys.argv[1]
-    data = list(clips(mode, 20))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Tracker check on synthetic clips")
+    parser.add_argument("mode", choices=["dashcam", "drone"])
+    parser.add_argument("--clips", type=int, default=20)
+    parser.add_argument("--out", type=Path, help="write the results as JSON")
+    args = parser.parse_args(argv)
+    mode = args.mode
+    data = list(clips(mode, args.clips))
     conf = cfg["segmenter"]["conf"]
-    print(f"{mode}: detector alone (conf {conf}) coverage {detector_coverage(data):.3f}")
+    det = detector_coverage(data)
+    print(f"{mode}: detector alone (conf {conf}) coverage {det:.3f}")
     rate = {"frame_rate": 5.0} if mode == "drone" else {}
     grid = itertools.product([0.25, 0.3, 0.4, 0.5], [1, 2, 3], [0.0, 0.3])
+    rows = []
     for th, mh, buf in grid:
         g = dict(track_thresh=th, min_hits=mh, match_buffer=buf, **rate)
         tot = {}
         for _, fr in data:
             for k, v in score(fr, g).items():
                 tot[k] = tot.get(k, 0) + v
+        cov = tot["cov"] / tot["vis"]
+        rows.append({"track_thresh": th, "min_hits": mh, "match_buffer": buf,
+                     "coverage": round(cov, 3), "switches": tot["switch"],
+                     "false_tracks": tot["false_tracks"], "gt_tracks": tot["gt"],
+                     "visible_frames": tot["vis"]})  # fmt: skip
         print(
             f"track_thresh {th} min_hits {mh} match_buffer {buf}: coverage "
-            f"{tot['cov'] / tot['vis']:.3f}, switches {tot['switch']}, "
+            f"{cov:.3f}, switches {tot['switch']}, "
             f"false tracks {tot['false_tracks']} (GT tracks {tot['gt']})"
         )
+    if args.out:
+        t = cfg["tracker"]
+        chosen = next(r for r in rows if r["track_thresh"] == t["track_thresh"]
+                      and r["min_hits"] == t["min_hits"]
+                      and r["match_buffer"] == t["match_buffer"])  # fmt: skip
+        report = {"mode": mode, "split": "val", "clips": len(data), "frames_per_clip":
+                  len(data[0][1]) if data else 0, "frame_rate": rate.get("frame_rate", 30.0),
+                  "model": "baseline-640.onnx", "conf": conf,
+                  "detector_coverage": round(det, 3), "chosen": chosen, "grid": rows}  # fmt: skip
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(report, indent=2) + "\n")
+        print(f"wrote {args.out}")
+
+
+if __name__ == "__main__":
+    main()

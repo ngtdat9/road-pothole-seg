@@ -113,6 +113,8 @@ split) scores 0.780 mAP50 on its own test split, but 0.714 on the clean test, th
 the de-duplicated model (0.720). A naive merge overstates pothole mAP50 by about 0.07 (9%)
 while adding no real accuracy.
 
+![Pothole mAP50 on test: naive merge on its own split vs the clean split](docs/figures/leakage.svg)
+
 **Speed** (full pipeline per frame: preprocess, ONNX inference, mask decoding, measuring,
 tracking; 1280×720 road video, ONNX Runtime 1.32 on CPU, default threads):
 
@@ -120,7 +122,9 @@ tracking; 1280×720 road video, ONNX Runtime 1.32 on CPU, default threads):
 |---|---|---|---|
 | MacBook, Apple M1 (8 cores) | **16.7 FPS** (60 ms) | 25.1 FPS (40 ms) | 50.5 FPS (20 ms) |
 
-Inference is about 85% of the time at 640. Reproduce with
+![Median latency per stage at 640, 480 and 320 px](docs/figures/speed.svg)
+
+Inference is about 87% of the time at 640. Reproduce with
 `python -m benchmarks.fps --source road.mp4 --name my-machine`.
 
 **Tracking** (synthetic clips from 20 val images with known pothole tracks): no ID
@@ -128,6 +132,8 @@ switches; 74% of frames where a labelled pothole is visible have a tracked potho
 (detector alone 81%: a new pothole waits one frame for its ID).
 
 ## Limitations
+
+![Pothole recall by size on val](docs/figures/recall_by_size.svg)
 
 - **Small, distant potholes** are often missed in a single frame (recall 0.55 for potholes
   under 0.1% of the frame, 0.90 for large ones). On video they are usually picked up as
@@ -141,7 +147,9 @@ switches; 74% of frames where a labelled pothole is visible have a tracked potho
   covered by this model.
 
 Details: [`docs/failures.md`](docs/failures.md), all experiments in
-[`docs/results.md`](docs/results.md).
+[`docs/results.md`](docs/results.md). A full progress report (data, training, results by
+week, error analysis) is built from the saved results by `docs/report/build.sh`; every
+number in it is traced to its source file in `docs/report/numbers.json`.
 
 ## Datasets
 

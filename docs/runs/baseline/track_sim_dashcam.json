@@ -1,0 +1,262 @@
+{
+  "mode": "dashcam",
+  "split": "val",
+  "clips": 20,
+  "frames_per_clip": 60,
+  "frame_rate": 30.0,
+  "model": "baseline-640.onnx",
+  "conf": 0.25,
+  "detector_coverage": 0.811,
+  "chosen": {
+    "track_thresh": 0.4,
+    "min_hits": 2,
+    "match_buffer": 0.3,
+    "coverage": 0.742,
+    "switches": 0,
+    "false_tracks": 6,
+    "gt_tracks": 29,
+    "visible_frames": 973
+  },
+  "grid": [
+    {
+      "track_thresh": 0.25,
+      "min_hits": 1,
+      "match_buffer": 0.0,
+      "coverage": 0.811,
+      "switches": 13,
+      "false_tracks": 47,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.25,
+      "min_hits": 1,
+      "match_buffer": 0.3,
+      "coverage": 0.811,
+      "switches": 7,
+      "false_tracks": 31,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.25,
+      "min_hits": 2,
+      "match_buffer": 0.0,
+      "coverage": 0.774,
+      "switches": 5,
+      "false_tracks": 18,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.25,
+      "min_hits": 2,
+      "match_buffer": 0.3,
+      "coverage": 0.775,
+      "switches": 5,
+      "false_tracks": 16,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.25,
+      "min_hits": 3,
+      "match_buffer": 0.0,
+      "coverage": 0.747,
+      "switches": 1,
+      "false_tracks": 14,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.25,
+      "min_hits": 3,
+      "match_buffer": 0.3,
+      "coverage": 0.747,
+      "switches": 1,
+      "false_tracks": 12,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.3,
+      "min_hits": 1,
+      "match_buffer": 0.0,
+      "coverage": 0.794,
+      "switches": 6,
+      "false_tracks": 38,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.3,
+      "min_hits": 1,
+      "match_buffer": 0.3,
+      "coverage": 0.797,
+      "switches": 4,
+      "false_tracks": 33,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.3,
+      "min_hits": 2,
+      "match_buffer": 0.0,
+      "coverage": 0.764,
+      "switches": 2,
+      "false_tracks": 16,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.3,
+      "min_hits": 2,
+      "match_buffer": 0.3,
+      "coverage": 0.768,
+      "switches": 1,
+      "false_tracks": 14,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.3,
+      "min_hits": 3,
+      "match_buffer": 0.0,
+      "coverage": 0.732,
+      "switches": 1,
+      "false_tracks": 10,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.3,
+      "min_hits": 3,
+      "match_buffer": 0.3,
+      "coverage": 0.732,
+      "switches": 0,
+      "false_tracks": 11,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.4,
+      "min_hits": 1,
+      "match_buffer": 0.0,
+      "coverage": 0.769,
+      "switches": 2,
+      "false_tracks": 18,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.4,
+      "min_hits": 1,
+      "match_buffer": 0.3,
+      "coverage": 0.77,
+      "switches": 1,
+      "false_tracks": 18,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.4,
+      "min_hits": 2,
+      "match_buffer": 0.0,
+      "coverage": 0.74,
+      "switches": 0,
+      "false_tracks": 6,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.4,
+      "min_hits": 2,
+      "match_buffer": 0.3,
+      "coverage": 0.742,
+      "switches": 0,
+      "false_tracks": 6,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.4,
+      "min_hits": 3,
+      "match_buffer": 0.0,
+      "coverage": 0.709,
+      "switches": 0,
+      "false_tracks": 3,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.4,
+      "min_hits": 3,
+      "match_buffer": 0.3,
+      "coverage": 0.711,
+      "switches": 0,
+      "false_tracks": 3,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.5,
+      "min_hits": 1,
+      "match_buffer": 0.0,
+      "coverage": 0.73,
+      "switches": 3,
+      "false_tracks": 7,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.5,
+      "min_hits": 1,
+      "match_buffer": 0.3,
+      "coverage": 0.734,
+      "switches": 0,
+      "false_tracks": 7,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.5,
+      "min_hits": 2,
+      "match_buffer": 0.0,
+      "coverage": 0.688,
+      "switches": 2,
+      "false_tracks": 2,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.5,
+      "min_hits": 2,
+      "match_buffer": 0.3,
+      "coverage": 0.693,
+      "switches": 0,
+      "false_tracks": 2,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.5,
+      "min_hits": 3,
+      "match_buffer": 0.0,
+      "coverage": 0.652,
+      "switches": 0,
+      "false_tracks": 2,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    },
+    {
+      "track_thresh": 0.5,
+      "min_hits": 3,
+      "match_buffer": 0.3,
+      "coverage": 0.652,
+      "switches": 0,
+      "false_tracks": 2,
+      "gt_tracks": 29,
+      "visible_frames": 973
+    }
+  ]
+}

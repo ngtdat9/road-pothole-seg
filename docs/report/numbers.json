@@ -1,0 +1,1098 @@
+{
+ "src_pr_orig": {
+  "value": "1,355",
+  "source": "docs/runs/dataset/curated_report.json → sources.potholes-and-roads-instance-segmentation-nga49-v1.originals"
+ },
+ "src_pr_curated": {
+  "value": "903",
+  "source": "docs/runs/dataset/curated_report.json → sources.potholes-and-roads-instance-segmentation-nga49-v1.kept"
+ },
+ "src_pr_dup": {
+  "value": "26",
+  "source": "docs/runs/dataset/curated_report.json → dedup.removed_per_source.potholes-and-roads-instance-segmentation-nga49-v1"
+ },
+ "src_pr_kept": {
+  "value": "877",
+  "source": "computed: pr: curated − duplicates"
+ },
+ "src_pr_rules": {
+  "value": "452",
+  "source": "computed: pr: originals − curated"
+ },
+ "src_rs_orig": {
+  "value": "916",
+  "source": "docs/runs/dataset/curated_report.json → sources.road-segmentation-onvjk-v2.originals"
+ },
+ "src_rs_curated": {
+  "value": "886",
+  "source": "docs/runs/dataset/curated_report.json → sources.road-segmentation-onvjk-v2.kept"
+ },
+ "src_rs_dup": {
+  "value": "7",
+  "source": "docs/runs/dataset/curated_report.json → dedup.removed_per_source.road-segmentation-onvjk-v2"
+ },
+ "src_rs_kept": {
+  "value": "879",
+  "source": "computed: rs: curated − duplicates"
+ },
+ "src_rs_rules": {
+  "value": "30",
+  "source": "computed: rs: originals − curated"
+ },
+ "src_gn_orig": {
+  "value": "1,990",
+  "source": "docs/runs/dataset/curated_report.json → sources.pothole-segmentation-7fnkw-v2.originals"
+ },
+ "src_gn_curated": {
+  "value": "1,990",
+  "source": "docs/runs/dataset/curated_report.json → sources.pothole-segmentation-7fnkw-v2.kept"
+ },
+ "src_gn_dup": {
+  "value": "601",
+  "source": "docs/runs/dataset/curated_report.json → dedup.removed_per_source.pothole-segmentation-7fnkw-v2"
+ },
+ "src_gn_kept": {
+  "value": "1,389",
+  "source": "computed: gn: curated − duplicates"
+ },
+ "src_gn_rules": {
+  "value": "0",
+  "source": "computed: gn: originals − curated"
+ },
+ "src_total_orig": {
+  "value": "4,261",
+  "source": "computed: sum of originals per source"
+ },
+ "src_total_rules": {
+  "value": "482",
+  "source": "computed: sum of originals − docs/runs/dataset/curated_report.json → total_kept"
+ },
+ "box_only_dropped": {
+  "value": "451",
+  "source": "docs/runs/dataset/curated_report.json → sources.potholes-and-roads-instance-segmentation-nga49-v1.dropped_box_only_image"
+ },
+ "dji_excluded": {
+  "value": "30",
+  "source": "docs/runs/dataset/curated_report.json → sources.road-segmentation-onvjk-v2.excluded"
+ },
+ "deleted_vehicle": {
+  "value": "4,756",
+  "source": "docs/runs/dataset/curated_report.json → sources.pothole-segmentation-7fnkw-v2.labels_deleted.vehicle"
+ },
+ "deleted_sewer": {
+  "value": "443",
+  "source": "docs/runs/dataset/curated_report.json → sources.pothole-segmentation-7fnkw-v2.labels_deleted.sewer"
+ },
+ "deleted_manhole": {
+  "value": "398",
+  "source": "docs/runs/dataset/curated_report.json → sources.pothole-segmentation-7fnkw-v2.labels_deleted.manhole"
+ },
+ "curated_total": {
+  "value": "3,779",
+  "source": "docs/runs/dataset/curated_report.json → total_kept"
+ },
+ "dup_removed": {
+  "value": "634",
+  "source": "docs/runs/dataset/curated_report.json → dedup.removed_total"
+ },
+ "dedup_kept": {
+  "value": "3,145",
+  "source": "docs/runs/dataset/curated_report.json → dedup.kept_total"
+ },
+ "dedup_remove_max": {
+  "value": "4",
+  "source": "docs/runs/dataset/curated_report.json → dedup.remove_max"
+ },
+ "dedup_link_max": {
+  "value": "6",
+  "source": "docs/runs/dataset/curated_report.json → dedup.link_max"
+ },
+ "groups": {
+  "value": "1,491",
+  "source": "docs/runs/dataset/curated_report.json → dedup.groups_after_linking"
+ },
+ "largest_group": {
+  "value": "132",
+  "source": "docs/runs/dataset/curated_report.json → dedup.largest_groups.0.images"
+ },
+ "road_frac": {
+  "value": "47%",
+  "source": "docs/runs/dataset/curated_report.json → imbalance.road_area_frac_mean_real_road_images"
+ },
+ "pothole_frac": {
+  "value": "2.2%",
+  "source": "docs/runs/dataset/curated_report.json → imbalance.pothole_area_frac_mean"
+ },
+ "no_pothole_images": {
+  "value": "261",
+  "source": "docs/runs/dataset/curated_report.json → imbalance.images_without_pothole"
+ },
+ "n_train": {
+  "value": "2,196",
+  "source": "docs/runs/dataset/merged_report.json → pseudo_road.images.train"
+ },
+ "n_val": {
+  "value": "471",
+  "source": "docs/runs/dataset/merged_report.json → pseudo_road.images.val"
+ },
+ "n_test": {
+  "value": "473",
+  "source": "docs/runs/dataset/merged_report.json → pseudo_road.images.test"
+ },
+ "n_total": {
+  "value": "3,140",
+  "source": "computed: train + val + test images"
+ },
+ "seed_split": {
+  "value": "0",
+  "source": "docs/runs/dataset/merged_report.json → seed"
+ },
+ "share_train": {
+  "value": "70%",
+  "source": "docs/runs/dataset/merged_report.json → ratios.train"
+ },
+ "real_road_train": {
+  "value": "1,228",
+  "source": "docs/runs/dataset/merged_report.json → train.real_road_images"
+ },
+ "share_val": {
+  "value": "15%",
+  "source": "docs/runs/dataset/merged_report.json → ratios.val"
+ },
+ "real_road_val": {
+  "value": "264",
+  "source": "docs/runs/dataset/merged_report.json → val.real_road_images"
+ },
+ "share_test": {
+  "value": "15%",
+  "source": "docs/runs/dataset/merged_report.json → ratios.test"
+ },
+ "real_road_test": {
+  "value": "264",
+  "source": "docs/runs/dataset/merged_report.json → test.real_road_images"
+ },
+ "pseudo_n": {
+  "value": "1,175",
+  "source": "docs/runs/dataset/merged_report.json → pseudo_road.pseudo_labelled"
+ },
+ "pseudo_rejected": {
+  "value": "5",
+  "source": "computed: len(docs/runs/dataset/merged_report.json → pseudo_road.rejected)"
+ },
+ "offroad_dropped": {
+  "value": "13",
+  "source": "docs/runs/dataset/merged_report.json → pseudo_road.offroad_pothole_labels_dropped"
+ },
+ "val_pothole_px": {
+  "value": "1.5%",
+  "source": "docs/runs/baseline/pixel_val.json → pothole_pixel_share"
+ },
+ "trivial_acc": {
+  "value": "98%",
+  "source": "computed: 1 − val pothole pixel share (accuracy of predicting none)"
+ },
+ "arg_epochs": {
+  "value": "100",
+  "source": "docs/runs/baseline/args.yaml → epochs"
+ },
+ "arg_imgsz": {
+  "value": "640",
+  "source": "docs/runs/baseline/args.yaml → imgsz"
+ },
+ "arg_batch": {
+  "value": "16",
+  "source": "docs/runs/baseline/args.yaml → batch"
+ },
+ "arg_seed": {
+  "value": "0",
+  "source": "docs/runs/baseline/args.yaml → seed"
+ },
+ "arg_patience": {
+  "value": "30",
+  "source": "docs/runs/baseline/args.yaml → patience"
+ },
+ "arg_close_mosaic": {
+  "value": "10",
+  "source": "docs/runs/baseline/args.yaml → close_mosaic"
+ },
+ "arg_lr0": {
+  "value": "0.01",
+  "source": "docs/runs/baseline/args.yaml → lr0"
+ },
+ "arg_lrf": {
+  "value": "0.01",
+  "source": "docs/runs/baseline/args.yaml → lrf"
+ },
+ "arg_momentum": {
+  "value": "0.937",
+  "source": "docs/runs/baseline/args.yaml → momentum"
+ },
+ "arg_weight_decay": {
+  "value": "0.0005",
+  "source": "docs/runs/baseline/args.yaml → weight_decay"
+ },
+ "arg_warmup_epochs": {
+  "value": "3",
+  "source": "docs/runs/baseline/args.yaml → warmup_epochs"
+ },
+ "arg_scale": {
+  "value": "0.5",
+  "source": "docs/runs/baseline/args.yaml → scale"
+ },
+ "arg_translate": {
+  "value": "0.1",
+  "source": "docs/runs/baseline/args.yaml → translate"
+ },
+ "arg_mosaic": {
+  "value": "1",
+  "source": "docs/runs/baseline/args.yaml → mosaic"
+ },
+ "arg_fliplr": {
+  "value": "0.5",
+  "source": "docs/runs/baseline/args.yaml → fliplr"
+ },
+ "arg_flipud": {
+  "value": "0",
+  "source": "docs/runs/baseline/args.yaml → flipud"
+ },
+ "arg_optimizer": {
+  "value": "auto",
+  "source": "docs/runs/baseline/args.yaml → optimizer"
+ },
+ "arg_model": {
+  "value": "yolo26n-seg.pt",
+  "source": "docs/runs/baseline/args.yaml → model"
+ },
+ "tune1_epochs": {
+  "value": "150",
+  "source": "docs/runs/tune1/args.yaml → epochs"
+ },
+ "tune2_scale": {
+  "value": "0.7",
+  "source": "docs/runs/tune2/args.yaml → scale"
+ },
+ "small_model": {
+  "value": "yolo26s-seg.pt",
+  "source": "docs/runs/small/summary.json → config.model"
+ },
+ "teacher_epochs": {
+  "value": "30",
+  "source": "docs/runs/teacher/args.yaml → epochs"
+ },
+ "sanity_epochs": {
+  "value": "5",
+  "source": "docs/runs/sanity/args.yaml → epochs"
+ },
+ "val_baseline_pothole_map50": {
+  "value": "0.722",
+  "source": "docs/runs/baseline/summary.json → metrics.pothole.map50"
+ },
+ "val_baseline_pothole_map50_95": {
+  "value": "0.408",
+  "source": "docs/runs/baseline/summary.json → metrics.pothole.map50_95"
+ },
+ "val_baseline_road_map50": {
+  "value": "0.955",
+  "source": "docs/runs/baseline/summary.json → metrics.road.map50"
+ },
+ "val_baseline_road_map50_95": {
+  "value": "0.789",
+  "source": "docs/runs/baseline/summary.json → metrics.road.map50_95"
+ },
+ "commit_baseline": {
+  "value": "29bd2a4",
+  "source": "docs/runs/baseline/summary.json → commit"
+ },
+ "best_epoch_baseline": {
+  "value": "90",
+  "source": "computed: docs/runs/baseline/results.csv: epoch of max metrics/mAP50-95(M)"
+ },
+ "hours_baseline": {
+  "value": "1.7",
+  "source": "computed: docs/runs/baseline/results.csv: last `time` / 3600"
+ },
+ "val_small_pothole_map50": {
+  "value": "0.717",
+  "source": "docs/runs/small/summary.json → metrics.pothole.map50"
+ },
+ "val_small_pothole_map50_95": {
+  "value": "0.403",
+  "source": "docs/runs/small/summary.json → metrics.pothole.map50_95"
+ },
+ "val_small_road_map50": {
+  "value": "0.959",
+  "source": "docs/runs/small/summary.json → metrics.road.map50"
+ },
+ "val_small_road_map50_95": {
+  "value": "0.801",
+  "source": "docs/runs/small/summary.json → metrics.road.map50_95"
+ },
+ "commit_small": {
+  "value": "69f891e",
+  "source": "docs/runs/small/summary.json → commit"
+ },
+ "best_epoch_small": {
+  "value": "100",
+  "source": "computed: docs/runs/small/results.csv: epoch of max metrics/mAP50-95(M)"
+ },
+ "hours_small": {
+  "value": "0.3",
+  "source": "computed: docs/runs/small/results.csv: last `time` / 3600"
+ },
+ "val_tune1_pothole_map50": {
+  "value": "0.723",
+  "source": "docs/runs/tune1/summary.json → metrics.pothole.map50"
+ },
+ "val_tune1_pothole_map50_95": {
+  "value": "0.400",
+  "source": "docs/runs/tune1/summary.json → metrics.pothole.map50_95"
+ },
+ "val_tune1_road_map50": {
+  "value": "0.957",
+  "source": "docs/runs/tune1/summary.json → metrics.road.map50"
+ },
+ "val_tune1_road_map50_95": {
+  "value": "0.794",
+  "source": "docs/runs/tune1/summary.json → metrics.road.map50_95"
+ },
+ "commit_tune1": {
+  "value": "e2986ac",
+  "source": "docs/runs/tune1/summary.json → commit"
+ },
+ "best_epoch_tune1": {
+  "value": "130",
+  "source": "computed: docs/runs/tune1/results.csv: epoch of max metrics/mAP50-95(M)"
+ },
+ "hours_tune1": {
+  "value": "2.6",
+  "source": "computed: docs/runs/tune1/results.csv: last `time` / 3600"
+ },
+ "val_tune2_pothole_map50": {
+  "value": "0.707",
+  "source": "docs/runs/tune2/summary.json → metrics.pothole.map50"
+ },
+ "val_tune2_pothole_map50_95": {
+  "value": "0.400",
+  "source": "docs/runs/tune2/summary.json → metrics.pothole.map50_95"
+ },
+ "val_tune2_road_map50": {
+  "value": "0.959",
+  "source": "docs/runs/tune2/summary.json → metrics.road.map50"
+ },
+ "val_tune2_road_map50_95": {
+  "value": "0.792",
+  "source": "docs/runs/tune2/summary.json → metrics.road.map50_95"
+ },
+ "commit_tune2": {
+  "value": "d467f9c",
+  "source": "docs/runs/tune2/summary.json → commit"
+ },
+ "best_epoch_tune2": {
+  "value": "98",
+  "source": "computed: docs/runs/tune2/results.csv: epoch of max metrics/mAP50-95(M)"
+ },
+ "hours_tune2": {
+  "value": "1.7",
+  "source": "computed: docs/runs/tune2/results.csv: last `time` / 3600"
+ },
+ "val_teacher_road_map50_95": {
+  "value": "0.785",
+  "source": "docs/runs/teacher/summary.json → metrics.road.map50_95"
+ },
+ "val_sanity_pothole_map50_95": {
+  "value": "0.346",
+  "source": "docs/runs/sanity/summary.json → metrics.pothole.map50_95"
+ },
+ "delta_small": {
+  "value": "-0.006",
+  "source": "computed: small − baseline, val pothole mAP50-95"
+ },
+ "delta_tune1": {
+  "value": "-0.008",
+  "source": "computed: tune1 − baseline, val pothole mAP50-95"
+ },
+ "delta_tune2": {
+  "value": "-0.008",
+  "source": "computed: tune2 − baseline, val pothole mAP50-95"
+ },
+ "test_640_pothole_map50": {
+  "value": "0.720",
+  "source": "docs/runs/baseline/eval_test.json → sizes.640.pothole.map50"
+ },
+ "test_640_pothole_map50_95": {
+  "value": "0.401",
+  "source": "docs/runs/baseline/eval_test.json → sizes.640.pothole.map50_95"
+ },
+ "test_640_road_map50": {
+  "value": "0.980",
+  "source": "docs/runs/baseline/eval_test.json → sizes.640.road.map50"
+ },
+ "test_640_road_map50_95": {
+  "value": "0.806",
+  "source": "docs/runs/baseline/eval_test.json → sizes.640.road.map50_95"
+ },
+ "valsz_640_pothole_map50": {
+  "value": "0.722",
+  "source": "docs/runs/baseline/eval_val.json → sizes.640.pothole.map50"
+ },
+ "test_480_pothole_map50": {
+  "value": "0.694",
+  "source": "docs/runs/baseline/eval_test.json → sizes.480.pothole.map50"
+ },
+ "test_480_pothole_map50_95": {
+  "value": "0.372",
+  "source": "docs/runs/baseline/eval_test.json → sizes.480.pothole.map50_95"
+ },
+ "test_480_road_map50": {
+  "value": "0.982",
+  "source": "docs/runs/baseline/eval_test.json → sizes.480.road.map50"
+ },
+ "test_480_road_map50_95": {
+  "value": "0.818",
+  "source": "docs/runs/baseline/eval_test.json → sizes.480.road.map50_95"
+ },
+ "valsz_480_pothole_map50": {
+  "value": "0.687",
+  "source": "docs/runs/baseline/eval_val.json → sizes.480.pothole.map50"
+ },
+ "test_320_pothole_map50": {
+  "value": "0.593",
+  "source": "docs/runs/baseline/eval_test.json → sizes.320.pothole.map50"
+ },
+ "test_320_pothole_map50_95": {
+  "value": "0.303",
+  "source": "docs/runs/baseline/eval_test.json → sizes.320.pothole.map50_95"
+ },
+ "test_320_road_map50": {
+  "value": "0.971",
+  "source": "docs/runs/baseline/eval_test.json → sizes.320.road.map50"
+ },
+ "test_320_road_map50_95": {
+  "value": "0.809",
+  "source": "docs/runs/baseline/eval_test.json → sizes.320.road.map50_95"
+ },
+ "valsz_320_pothole_map50": {
+  "value": "0.640",
+  "source": "docs/runs/baseline/eval_val.json → sizes.320.pothole.map50"
+ },
+ "test_commit": {
+  "value": "83cdde2",
+  "source": "docs/runs/baseline/eval_test.json → commit"
+ },
+ "test_date": {
+  "value": "2026-11-26",
+  "source": "docs/runs/baseline/eval_test.json → date"
+ },
+ "naive_own_map50": {
+  "value": "0.780",
+  "source": "docs/runs/naive/eval_test.json → sizes.640.pothole.map50"
+ },
+ "naive_clean_map50": {
+  "value": "0.714",
+  "source": "docs/runs/naive/eval_test_clean.json → sizes.640.pothole.map50"
+ },
+ "naive_own_map50_95": {
+  "value": "0.454",
+  "source": "docs/runs/naive/eval_test.json → sizes.640.pothole.map50_95"
+ },
+ "naive_clean_map50_95": {
+  "value": "0.399",
+  "source": "docs/runs/naive/eval_test_clean.json → sizes.640.pothole.map50_95"
+ },
+ "leak_gap": {
+  "value": "0.067",
+  "source": "computed: naive on own test − naive on clean test, mAP50"
+ },
+ "leak_gap_pct": {
+  "value": "9%",
+  "source": "computed: leak_gap / naive on clean test"
+ },
+ "naive_vs_base": {
+  "value": "-0.006",
+  "source": "computed: naive − baseline, both on clean test"
+ },
+ "onnx_640_pothole_map50": {
+  "value": "0.715",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 640.pothole.map50"
+ },
+ "onnx_640_pothole_map50_95": {
+  "value": "0.402",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 640.pothole.map50_95"
+ },
+ "onnx_640_road_map50_95": {
+  "value": "0.803",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 640.road.map50_95"
+ },
+ "onnx_480_pothole_map50": {
+  "value": "0.683",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 480.pothole.map50"
+ },
+ "onnx_480_pothole_map50_95": {
+  "value": "0.362",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 480.pothole.map50_95"
+ },
+ "onnx_480_road_map50_95": {
+  "value": "0.808",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 480.road.map50_95"
+ },
+ "onnx_320_pothole_map50": {
+  "value": "0.612",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 320.pothole.map50"
+ },
+ "onnx_320_pothole_map50_95": {
+  "value": "0.307",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 320.pothole.map50_95"
+ },
+ "onnx_320_road_map50_95": {
+  "value": "0.770",
+  "source": "docs/runs/baseline/onnx_eval_val.json → 320.road.map50_95"
+ },
+ "chk_frames": {
+  "value": "80",
+  "source": "docs/runs/baseline/onnx_check.json → same_model.frames"
+ },
+ "chk_images": {
+  "value": "20",
+  "source": "docs/runs/baseline/onnx_check.json → images"
+ },
+ "chk_matched": {
+  "value": "115",
+  "source": "docs/runs/baseline/onnx_check.json → same_model.matched"
+ },
+ "chk_mean_iou": {
+  "value": "1.000",
+  "source": "docs/runs/baseline/onnx_check.json → same_model.mean_pothole_iou"
+ },
+ "chk_min_iou": {
+  "value": "0.9995",
+  "source": "docs/runs/baseline/onnx_check.json → same_model.min_pothole_iou"
+ },
+ "chk_score_diff": {
+  "value": "0.000",
+  "source": "docs/runs/baseline/onnx_check.json → same_model.max_score_diff"
+ },
+ "chk_road_iou": {
+  "value": "1.000",
+  "source": "docs/runs/baseline/onnx_check.json → same_model.mean_road_iou"
+ },
+ "chk_pt_mean_iou": {
+  "value": "0.979",
+  "source": "docs/runs/baseline/onnx_check.json → pytorch.mean_pothole_iou"
+ },
+ "chk_pt_unmatched_ours": {
+  "value": "10",
+  "source": "docs/runs/baseline/onnx_check.json → pytorch.unmatched_ours"
+ },
+ "chk_pt_unmatched_ref": {
+  "value": "1",
+  "source": "docs/runs/baseline/onnx_check.json → pytorch.unmatched_ref"
+ },
+ "trk_dashcam_det": {
+  "value": "0.811",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → detector_coverage"
+ },
+ "trk_dashcam_cov": {
+  "value": "0.742",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → chosen.coverage"
+ },
+ "trk_dashcam_switches": {
+  "value": "0",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → chosen.switches"
+ },
+ "trk_dashcam_false": {
+  "value": "6",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → chosen.false_tracks"
+ },
+ "trk_dashcam_gt": {
+  "value": "29",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → chosen.gt_tracks"
+ },
+ "trk_dashcam_clips": {
+  "value": "20",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → clips"
+ },
+ "trk_dashcam_frames": {
+  "value": "60",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → frames_per_clip"
+ },
+ "trk_dashcam_rate": {
+  "value": "30",
+  "source": "docs/runs/baseline/track_sim_dashcam.json → frame_rate"
+ },
+ "trk_drone_det": {
+  "value": "0.825",
+  "source": "docs/runs/baseline/track_sim_drone.json → detector_coverage"
+ },
+ "trk_drone_cov": {
+  "value": "0.725",
+  "source": "docs/runs/baseline/track_sim_drone.json → chosen.coverage"
+ },
+ "trk_drone_switches": {
+  "value": "0",
+  "source": "docs/runs/baseline/track_sim_drone.json → chosen.switches"
+ },
+ "trk_drone_false": {
+  "value": "2",
+  "source": "docs/runs/baseline/track_sim_drone.json → chosen.false_tracks"
+ },
+ "trk_drone_gt": {
+  "value": "30",
+  "source": "docs/runs/baseline/track_sim_drone.json → chosen.gt_tracks"
+ },
+ "trk_drone_clips": {
+  "value": "20",
+  "source": "docs/runs/baseline/track_sim_drone.json → clips"
+ },
+ "trk_drone_frames": {
+  "value": "20",
+  "source": "docs/runs/baseline/track_sim_drone.json → frames_per_clip"
+ },
+ "trk_drone_rate": {
+  "value": "5",
+  "source": "docs/runs/baseline/track_sim_drone.json → frame_rate"
+ },
+ "bench_cpu": {
+  "value": "Apple M1",
+  "source": "docs/runs/benchmark_mac-m1.json → cpu"
+ },
+ "bench_cores": {
+  "value": "8",
+  "source": "docs/runs/benchmark_mac-m1.json → logical_cpus"
+ },
+ "bench_ort": {
+  "value": "1.32.0",
+  "source": "docs/runs/benchmark_mac-m1.json → onnxruntime"
+ },
+ "bench_frames": {
+  "value": "383",
+  "source": "docs/runs/benchmark_mac-m1.json → frames"
+ },
+ "bench_warmup": {
+  "value": "10",
+  "source": "docs/runs/benchmark_mac-m1.json → warmup"
+ },
+ "bench_w": {
+  "value": "1280",
+  "source": "docs/runs/benchmark_mac-m1.json → frame_size.0"
+ },
+ "bench_h": {
+  "value": "720",
+  "source": "docs/runs/benchmark_mac-m1.json → frame_size.1"
+ },
+ "fps_640": {
+  "value": "16.7",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.fps"
+ },
+ "ms_640": {
+  "value": "60",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.total.median_ms"
+ },
+ "p90_640": {
+  "value": "89",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.total.p90_ms"
+ },
+ "cml_fps_640": {
+  "value": "51.6",
+  "source": "docs/runs/benchmark_mac-m1-coreml.json → sizes.640.fps"
+ },
+ "ms_640_preprocess": {
+  "value": "2.2",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.preprocess.median_ms"
+ },
+ "ms_640_inference": {
+  "value": "52.2",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.inference.median_ms"
+ },
+ "ms_640_postprocess": {
+  "value": "4.0",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.postprocess.median_ms"
+ },
+ "ms_640_analyse": {
+  "value": "0.3",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.analyse.median_ms"
+ },
+ "ms_640_track": {
+  "value": "0.2",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.640.track.median_ms"
+ },
+ "fps_480": {
+  "value": "25.1",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.fps"
+ },
+ "ms_480": {
+  "value": "40",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.total.median_ms"
+ },
+ "p90_480": {
+  "value": "51",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.total.p90_ms"
+ },
+ "cml_fps_480": {
+  "value": "77.7",
+  "source": "docs/runs/benchmark_mac-m1-coreml.json → sizes.480.fps"
+ },
+ "ms_480_preprocess": {
+  "value": "1.6",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.preprocess.median_ms"
+ },
+ "ms_480_inference": {
+  "value": "33.7",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.inference.median_ms"
+ },
+ "ms_480_postprocess": {
+  "value": "2.9",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.postprocess.median_ms"
+ },
+ "ms_480_analyse": {
+  "value": "0.0",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.analyse.median_ms"
+ },
+ "ms_480_track": {
+  "value": "0.1",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.480.track.median_ms"
+ },
+ "fps_320": {
+  "value": "50.5",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.fps"
+ },
+ "ms_320": {
+  "value": "20",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.total.median_ms"
+ },
+ "p90_320": {
+  "value": "25",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.total.p90_ms"
+ },
+ "cml_fps_320": {
+  "value": "115.6",
+  "source": "docs/runs/benchmark_mac-m1-coreml.json → sizes.320.fps"
+ },
+ "ms_320_preprocess": {
+  "value": "1.1",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.preprocess.median_ms"
+ },
+ "ms_320_inference": {
+  "value": "16.2",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.inference.median_ms"
+ },
+ "ms_320_postprocess": {
+  "value": "1.9",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.postprocess.median_ms"
+ },
+ "ms_320_analyse": {
+  "value": "0.0",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.analyse.median_ms"
+ },
+ "ms_320_track": {
+  "value": "0.1",
+  "source": "docs/runs/benchmark_mac-m1.json → sizes.320.track.median_ms"
+ },
+ "infer_share_640": {
+  "value": "87%",
+  "source": "computed: docs/runs/benchmark_mac-m1.json: 640 inference / total median"
+ },
+ "fail_labels": {
+  "value": "696",
+  "source": "docs/runs/baseline/failures_val.json → pothole.labels"
+ },
+ "fail_predictions": {
+  "value": "649",
+  "source": "docs/runs/baseline/failures_val.json → pothole.predictions"
+ },
+ "fail_found": {
+  "value": "488",
+  "source": "docs/runs/baseline/failures_val.json → pothole.found"
+ },
+ "fail_missed": {
+  "value": "208",
+  "source": "docs/runs/baseline/failures_val.json → pothole.missed"
+ },
+ "fail_false": {
+  "value": "161",
+  "source": "docs/runs/baseline/failures_val.json → pothole.false"
+ },
+ "fail_precision": {
+  "value": "0.752",
+  "source": "docs/runs/baseline/failures_val.json → pothole.precision"
+ },
+ "fail_recall": {
+  "value": "0.701",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall"
+ },
+ "fail_f1": {
+  "value": "0.726",
+  "source": "docs/runs/baseline/failures_val.json → pothole.f1"
+ },
+ "fail_mean_matched_iou": {
+  "value": "0.782",
+  "source": "docs/runs/baseline/failures_val.json → pothole.mean_matched_iou"
+ },
+ "fail_conf": {
+  "value": "0.25",
+  "source": "docs/runs/baseline/failures_val.json → conf"
+ },
+ "fail_iou": {
+  "value": "0.5",
+  "source": "docs/runs/baseline/failures_val.json → iou"
+ },
+ "fail_road_iou": {
+  "value": "0.908",
+  "source": "docs/runs/baseline/failures_val.json → road.mean_iou"
+ },
+ "fail_road_below": {
+  "value": "24",
+  "source": "docs/runs/baseline/failures_val.json → road.images_below_0.8"
+ },
+ "rec_tiny": {
+  "value": "0.55",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.tiny <0.1%.recall"
+ },
+ "rec_tiny_n": {
+  "value": "148",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.tiny <0.1%.labels"
+ },
+ "rec_small": {
+  "value": "0.72",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.small 0.1-1%.recall"
+ },
+ "rec_small_n": {
+  "value": "367",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.small 0.1-1%.labels"
+ },
+ "rec_medium": {
+  "value": "0.74",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.medium 1-5%.recall"
+ },
+ "rec_medium_n": {
+  "value": "133",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.medium 1-5%.labels"
+ },
+ "rec_large": {
+  "value": "0.90",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.large >=5%.recall"
+ },
+ "rec_large_n": {
+  "value": "48",
+  "source": "docs/runs/baseline/failures_val.json → pothole.recall_by_size.large >=5%.labels"
+ },
+ "cause_total": {
+  "value": "20",
+  "source": "computed: docs/failures_baseline.csv: rows with kind=pothole"
+ },
+ "cause_distant": {
+  "value": "5",
+  "source": "computed: docs/failures_baseline.csv: kind=pothole, cause=distant"
+ },
+ "cause_crack": {
+  "value": "4",
+  "source": "computed: docs/failures_baseline.csv: kind=pothole, cause=crack"
+ },
+ "cause_label_error": {
+  "value": "3",
+  "source": "computed: docs/failures_baseline.csv: kind=pothole, cause=label_error"
+ },
+ "cause_other": {
+  "value": "3",
+  "source": "computed: docs/failures_baseline.csv: kind=pothole, cause=other"
+ },
+ "cause_puddle": {
+  "value": "2",
+  "source": "computed: docs/failures_baseline.csv: kind=pothole, cause=puddle"
+ },
+ "cause_patch": {
+  "value": "2",
+  "source": "computed: docs/failures_baseline.csv: kind=pothole, cause=patch"
+ },
+ "cause_small": {
+  "value": "1",
+  "source": "computed: docs/failures_baseline.csv: kind=pothole, cause=small"
+ },
+ "road_cases": {
+  "value": "8",
+  "source": "computed: docs/failures_baseline.csv: rows with kind=road"
+ },
+ "pix_images": {
+  "value": "471",
+  "source": "docs/runs/baseline/pixel_val.json → images"
+ },
+ "pix_real_road": {
+  "value": "264",
+  "source": "docs/runs/baseline/pixel_val.json → real_road_images"
+ },
+ "pix_with_pothole": {
+  "value": "444",
+  "source": "docs/runs/baseline/pixel_val.json → images_with_pothole_label"
+ },
+ "pix_resamples": {
+  "value": "2,000",
+  "source": "docs/runs/baseline/pixel_val.json → bootstrap.resamples"
+ },
+ "pix_pothole_iou_pooled": {
+  "value": "0.627",
+  "source": "docs/runs/baseline/pixel_val.json → metrics.pothole_iou_pooled"
+ },
+ "pix_pothole_iou_pooled_lo": {
+  "value": "0.580",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.pothole_iou_pooled.0"
+ },
+ "pix_pothole_iou_pooled_hi": {
+  "value": "0.668",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.pothole_iou_pooled.1"
+ },
+ "pix_pothole_dice_pooled": {
+  "value": "0.771",
+  "source": "docs/runs/baseline/pixel_val.json → metrics.pothole_dice_pooled"
+ },
+ "pix_pothole_dice_pooled_lo": {
+  "value": "0.734",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.pothole_dice_pooled.0"
+ },
+ "pix_pothole_dice_pooled_hi": {
+  "value": "0.801",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.pothole_dice_pooled.1"
+ },
+ "pix_pothole_iou_mean_per_image": {
+  "value": "0.585",
+  "source": "docs/runs/baseline/pixel_val.json → metrics.pothole_iou_mean_per_image"
+ },
+ "pix_pothole_iou_mean_per_image_lo": {
+  "value": "0.557",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.pothole_iou_mean_per_image.0"
+ },
+ "pix_pothole_iou_mean_per_image_hi": {
+  "value": "0.612",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.pothole_iou_mean_per_image.1"
+ },
+ "pix_road_iou_mean": {
+  "value": "0.876",
+  "source": "docs/runs/baseline/pixel_val.json → metrics.road_iou_mean"
+ },
+ "pix_road_iou_mean_lo": {
+  "value": "0.864",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.road_iou_mean.0"
+ },
+ "pix_road_iou_mean_hi": {
+  "value": "0.888",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.road_iou_mean.1"
+ },
+ "pix_road_iou_mean_fill": {
+  "value": "0.926",
+  "source": "docs/runs/baseline/pixel_val.json → metrics.road_iou_mean_fill"
+ },
+ "pix_road_iou_mean_fill_lo": {
+  "value": "0.917",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.road_iou_mean_fill.0"
+ },
+ "pix_road_iou_mean_fill_hi": {
+  "value": "0.934",
+  "source": "docs/runs/baseline/pixel_val.json → ci95.road_iou_mean_fill.1"
+ },
+ "ex_pr_img_411_jpg_iou": {
+  "value": "0.73",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.268: p_inter / p_union"
+ },
+ "ex_pr_img_411_jpg_road": {
+  "value": "0.94",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.268: r_inter_fill / r_union_fill"
+ },
+ "ex_pr_vlcsnap_2020_04_12_02h34m20s408_jpg_iou": {
+  "value": "0.65",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.336: p_inter / p_union"
+ },
+ "ex_pr_vlcsnap_2020_04_12_02h34m20s408_jpg_road": {
+  "value": "0.95",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.336: r_inter_fill / r_union_fill"
+ },
+ "ex_pr_G0267328_jpg_iou": {
+  "value": "0.19",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.227: p_inter / p_union"
+ },
+ "ex_pr_G0267328_jpg_road": {
+  "value": "0.68",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.227: r_inter_fill / r_union_fill"
+ },
+ "ex_rs_Norway_007210_jpg_iou": {
+  "value": "0.06",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.381: p_inter / p_union"
+ },
+ "ex_rs_Norway_007210_jpg_road": {
+  "value": "0.61",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.381: r_inter_fill / r_union_fill"
+ },
+ "ex_gn_ys_057_png_jpg_iou": {
+  "value": "0.35",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.171: p_inter / p_union"
+ },
+ "ex_gn_ys_003_png_jpg_iou": {
+  "value": "0.00",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.121: p_inter / p_union"
+ },
+ "ex_pr_img_401_jpg_iou": {
+  "value": "0.67",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.264: p_inter / p_union"
+ },
+ "ex_pr_img_401_jpg_road": {
+  "value": "0.64",
+  "source": "computed: docs/runs/baseline/pixel_val.json → per_image.264: r_inter_fill / r_union_fill"
+ },
+ "pix_median_image_iou": {
+  "value": "0.69",
+  "source": "computed: docs/runs/baseline/pixel_val.json: median per-image pothole IoU"
+ },
+ "cfg_segmenter_conf": {
+  "value": "0.25",
+  "source": "configs/pipeline.yaml → segmenter.conf"
+ },
+ "cfg_segmenter_iou": {
+  "value": "0.5",
+  "source": "configs/pipeline.yaml → segmenter.iou"
+ },
+ "cfg_segmenter_mask_threshold": {
+  "value": "0.5",
+  "source": "configs/pipeline.yaml → segmenter.mask_threshold"
+ },
+ "cfg_postprocess_min_part": {
+  "value": "0.1",
+  "source": "configs/pipeline.yaml → postprocess.min_part"
+ },
+ "cfg_tracker_track_thresh": {
+  "value": "0.4",
+  "source": "configs/pipeline.yaml → tracker.track_thresh"
+ },
+ "cfg_tracker_min_hits": {
+  "value": "2",
+  "source": "configs/pipeline.yaml → tracker.min_hits"
+ },
+ "cfg_tracker_match_iou": {
+  "value": "0.2",
+  "source": "configs/pipeline.yaml → tracker.match_iou"
+ },
+ "cfg_tracker_low_match_iou": {
+  "value": "0.5",
+  "source": "configs/pipeline.yaml → tracker.low_match_iou"
+ },
+ "cfg_tracker_lost_seconds": {
+  "value": "1",
+  "source": "configs/pipeline.yaml → tracker.lost_seconds"
+ },
+ "cfg_tracker_match_buffer": {
+  "value": "0.3",
+  "source": "configs/pipeline.yaml → tracker.match_buffer"
+ },
+ "cfg_severity_frac_0": {
+  "value": "0.12%",
+  "source": "configs/pipeline.yaml → severity.frac.0"
+ },
+ "cfg_severity_frac_1": {
+  "value": "0.66%",
+  "source": "configs/pipeline.yaml → severity.frac.1"
+ },
+ "cfg_severity_m2_0": {
+  "value": "0.1",
+  "source": "configs/pipeline.yaml → severity.m2.0"
+ },
+ "cfg_severity_m2_1": {
+  "value": "0.5",
+  "source": "configs/pipeline.yaml → severity.m2.1"
+ }
+}
