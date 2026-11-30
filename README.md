@@ -2,6 +2,9 @@
 
 ![Demo: road in green, potholes coloured by severity with track IDs](docs/figures/demo.gif)
 
+*Demo footage is AI-generated (Google Veo), not a real road; accuracy figures below come
+from the real-image test set.*
+
 Real-time road and pothole **instance segmentation on CPU**, packaged as a small Python
 library. A YOLO26n-seg model, exported to ONNX, segments the drivable road and every
 pothole in any video frame. The package then measures each pothole (area, severity) and

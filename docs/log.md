@@ -155,6 +155,12 @@ released `v1.0`. The PC benchmark was dropped.
   `docs/report/numbers.json` (every report number with its source file and key);
   `docs/report/build.sh` prints `docs/report/report.html` to `reports/*.pdf` (gitignored).
   results.md's ONNX check row updated to the post-speed-fix value (1.000).
+- 2026-11-30: README demo re-made from an AI-generated dashcam clip (Google Veo, 8 s,
+  1280x720), replacing the previous stock clip, which was not licensed for publishing.
+  `make_demo --start 0 --duration 6`: 240 frames, 14 tracks, 19.2 FPS; GIF 73 frames,
+  9.6 MB. README and `docs/datasets.md` label it AI-generated. By eye: road mask clean;
+  missed a dark mid-road pothole (~4 s) and a large broken patch in the foreground
+  (~7.5 s); some crack patches detected as potholes. Demo only, not an evaluation.
 
 ## Project 1 summary (v1.0, 2026-11-28)
 
