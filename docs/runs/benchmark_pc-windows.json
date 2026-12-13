@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-04",
+  "name": "pc-windows",
+  "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+  "logical_cpus": 4,
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.3",
+  "onnxruntime": "1.32.0",
+  "provider": "cpu",
+  "source": "veo_dashcam.mp4",
+  "frame_size": [
+    1280,
+    720
+  ],
+  "frames": 240,
+  "warmup": 10,
+  "sizes": {
+    "640": {
+      "preprocess": {
+        "median_ms": 3.99,
+        "p90_ms": 4.45
+      },
+      "inference": {
+        "median_ms": 51.15,
+        "p90_ms": 104.31
+      },
+      "postprocess": {
+        "median_ms": 70.94,
+        "p90_ms": 132.38
+      },
+      "analyse": {
+        "median_ms": 1.99,
+        "p90_ms": 4.81
+      },
+      "track": {
+        "median_ms": 0.42,
+        "p90_ms": 0.53
+      },
+      "total": {
+        "median_ms": 140.33,
+        "p90_ms": 210.56
+      },
+      "fps": 7.1,
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "mean_potholes_per_frame": 2.48
+    },
+    "480": {
+      "preprocess": {
+        "median_ms": 2.42,
+        "p90_ms": 2.79
+      },
+      "inference": {
+        "median_ms": 25.47,
+        "p90_ms": 46.56
+      },
+      "postprocess": {
+        "median_ms": 53.07,
+        "p90_ms": 122.62
+      },
+      "analyse": {
+        "median_ms": 1.96,
+        "p90_ms": 4.76
+      },
+      "track": {
+        "median_ms": 0.4,
+        "p90_ms": 0.49
+      },
+      "total": {
+        "median_ms": 92.81,
+        "p90_ms": 159.16
+      },
+      "fps": 10.8,
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "mean_potholes_per_frame": 2.3
+    },
+    "320": {
+      "preprocess": {
+        "median_ms": 1.07,
+        "p90_ms": 1.26
+      },
+      "inference": {
+        "median_ms": 11.15,
+        "p90_ms": 18.8
+      },
+      "postprocess": {
+        "median_ms": 17.01,
+        "p90_ms": 66.09
+      },
+      "analyse": {
+        "median_ms": 1.13,
+        "p90_ms": 3.47
+      },
+      "track": {
+        "median_ms": 0.33,
+        "p90_ms": 0.45
+      },
+      "total": {
+        "median_ms": 34.05,
+        "p90_ms": 86.34
+      },
+      "fps": 29.4,
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "mean_potholes_per_frame": 1.5
+    }
+  }
+}

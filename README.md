@@ -14,7 +14,7 @@ Runtime alone: no PyTorch, no GPU, three dependencies (numpy, opencv-python, onn
 ## Install
 
 ```bash
-pip install git+https://github.com/ngtdat9/road-pothole-seg.git@v1.0
+pip install git+https://github.com/ngtdat9/road-pothole-seg.git@v1.0.1
 ```
 
 Download a model from the [v1.0 release](https://github.com/ngtdat9/road-pothole-seg/releases/tag/v1.0):
