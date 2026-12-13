@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-13",
+  "name": "pc-windows",
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "logical_cpus": 4,
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "numpy_config": [
+      "Build Dependencies:",
+      "  blas:",
+      "    detection method: pkgconfig",
+      "    found: true",
+      "    include directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-4tkbs59h/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+      "    lib directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-4tkbs59h/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+      "    name: scipy-openblas",
+      "    openblas configuration: OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY",
+      "      SkylakeX MAX_THREADS=24",
+      "    pc file directory: D:/a/numpy-release/numpy-release/.openblas",
+      "    version: 0.3.34.237.2",
+      "  lapack:",
+      "    detection method: pkgconfig",
+      "    found: true",
+      "    include directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-4tkbs59h/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+      "    lib directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-4tkbs59h/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+      "    name: scipy-openblas",
+      "    openblas configuration: OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY",
+      "      SkylakeX MAX_THREADS=24",
+      "    pc file directory: D:/a/numpy-release/numpy-release/.openblas",
+      "    version: 0.3.34.237.2",
+      "Compilers:",
+      "  c:",
+      "    commands: cl",
+      "    linker: link",
+      "    name: msvc",
+      "    version: 19.44.35230",
+      "  c++:",
+      "    commands: cl",
+      "    linker: link",
+      "    name: msvc",
+      "    version: 19.44.35230",
+      "  cython:",
+      "    commands: cython",
+      "    linker: cython",
+      "    name: cython",
+      "    version: 3.3.1",
+      "Machine Information:",
+      "  build:",
+      "    cpu: x86_64",
+      "    endian: little",
+      "    family: x86_64",
+      "    system: windows",
+      "  host:",
+      "    cpu: x86_64",
+      "    endian: little",
+      "    family: x86_64",
+      "    system: windows",
+      "Python Information:",
+      "  path: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\build-env-sczvyqrc\\Scripts\\python.exe",
+      "  version: '3.12'",
+      "SIMD Extensions:",
+      "  baseline:",
+      "  - X86_V2",
+      "  found:",
+      "  - X86_V3"
+    ],
+    "opencv": "5.1.0",
+    "opencv_threads": 4,
+    "opencv_optimized": true,
+    "opencv_build": [
+      "CPU/HW features:",
+      "Baseline:                    SSE SSE2 SSE3",
+      "Dispatched code generation:  SSE4_1 SSE4_2 AVX FP16 AVX2 AVX512_SKX AVX512_CLX",
+      "Parallel framework:            Concurrency",
+      "Lapack:                      YES (Built-In libclapack)"
+    ],
+    "onnxruntime": "1.32.0",
+    "thread_env": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "source": "veo_dashcam.mp4",
+  "frame_size": [
+    640,
+    360
+  ],
+  "frames": 120,
+  "warmup": 10,
+  "sizes": {
+    "640": {
+      "isolated": {
+        "inference": {
+          "median_ms": 81.51,
+          "p90_ms": 152.23
+        },
+        "select": {
+          "median_ms": 0.4,
+          "p90_ms": 0.51
+        },
+        "alloc": {
+          "median_ms": 0.03,
+          "p90_ms": 0.08
+        },
+        "proto_matmul": {
+          "median_ms": 0.49,
+          "p90_ms": 0.92
+        },
+        "logit_resize": {
+          "median_ms": 2.99,
+          "p90_ms": 4.23
+        },
+        "threshold": {
+          "median_ms": 0.7,
+          "p90_ms": 1.04
+        },
+        "weights": {
+          "median_ms": 0.0,
+          "p90_ms": 0.0
+        },
+        "mask_matmul": {
+          "median_ms": 0.11,
+          "p90_ms": 0.2
+        },
+        "combine": {
+          "median_ms": 0.2,
+          "p90_ms": 0.78
+        },
+        "total": {
+          "median_ms": 5.06,
+          "p90_ms": 7.57
+        }
+      },
+      "interleaved": {
+        "inference": {
+          "median_ms": 70.99,
+          "p90_ms": 137.31
+        },
+        "select": {
+          "median_ms": 0.42,
+          "p90_ms": 0.47
+        },
+        "alloc": {
+          "median_ms": 0.04,
+          "p90_ms": 0.07
+        },
+        "proto_matmul": {
+          "median_ms": 31.02,
+          "p90_ms": 61.2
+        },
+        "logit_resize": {
+          "median_ms": 4.87,
+          "p90_ms": 7.29
+        },
+        "threshold": {
+          "median_ms": 0.69,
+          "p90_ms": 0.88
+        },
+        "weights": {
+          "median_ms": 0.0,
+          "p90_ms": 0.0
+        },
+        "mask_matmul": {
+          "median_ms": 0.11,
+          "p90_ms": 0.19
+        },
+        "combine": {
+          "median_ms": 0.19,
+          "p90_ms": 0.74
+        },
+        "total": {
+          "median_ms": 39.07,
+          "p90_ms": 69.26
+        }
+      },
+      "no-spin": {
+        "inference": {
+          "median_ms": 61.21,
+          "p90_ms": 71.82
+        },
+        "select": {
+          "median_ms": 0.44,
+          "p90_ms": 0.48
+        },
+        "alloc": {
+          "median_ms": 0.05,
+          "p90_ms": 0.12
+        },
+        "proto_matmul": {
+          "median_ms": 0.51,
+          "p90_ms": 12.44
+        },
+        "logit_resize": {
+          "median_ms": 3.17,
+          "p90_ms": 3.86
+        },
+        "threshold": {
+          "median_ms": 0.71,
+          "p90_ms": 1.07
+        },
+        "weights": {
+          "median_ms": 0.0,
+          "p90_ms": 0.0
+        },
+        "mask_matmul": {
+          "median_ms": 0.11,
+          "p90_ms": 0.19
+        },
+        "combine": {
+          "median_ms": 0.24,
+          "p90_ms": 0.71
+        },
+        "total": {
+          "median_ms": 5.56,
+          "p90_ms": 18.7
+        }
+      }
+    },
+    "480": {
+      "isolated": {
+        "inference": {
+          "median_ms": 33.79,
+          "p90_ms": 48.41
+        },
+        "select": {
+          "median_ms": 0.28,
+          "p90_ms": 0.33
+        },
+        "alloc": {
+          "median_ms": 0.02,
+          "p90_ms": 0.07
+        },
+        "proto_matmul": {
+          "median_ms": 0.29,
+          "p90_ms": 0.35
+        },
+        "logit_resize": {
+          "median_ms": 1.3,
+          "p90_ms": 2.04
+        },
+        "threshold": {
+          "median_ms": 0.28,
+          "p90_ms": 0.52
+        },
+        "weights": {
+          "median_ms": 0.86,
+          "p90_ms": 1.17
+        },
+        "mask_matmul": {
+          "median_ms": 0.96,
+          "p90_ms": 2.98
+        },
+        "combine": {
+          "median_ms": 0.18,
+          "p90_ms": 0.65
+        },
+        "total": {
+          "median_ms": 4.7,
+          "p90_ms": 7.31
+        }
+      },
+      "interleaved": {
+        "inference": {
+          "median_ms": 33.78,
+          "p90_ms": 66.84
+        },
+        "select": {
+          "median_ms": 0.32,
+          "p90_ms": 0.37
+        },
+        "alloc": {
+          "median_ms": 0.04,
+          "p90_ms": 0.07
+        },
+        "proto_matmul": {
+          "median_ms": 8.04,
+          "p90_ms": 61.59
+        },
+        "logit_resize": {
+          "median_ms": 2.1,
+          "p90_ms": 3.81
+        },
+        "threshold": {
+          "median_ms": 0.21,
+          "p90_ms": 0.52
+        },
+        "weights": {
+          "median_ms": 0.93,
+          "p90_ms": 1.26
+        },
+        "mask_matmul": {
+          "median_ms": 51.76,
+          "p90_ms": 121.11
+        },
+        "combine": {
+          "median_ms": 0.16,
+          "p90_ms": 0.72
+        },
+        "total": {
+          "median_ms": 76.23,
+          "p90_ms": 164.81
+        }
+      },
+      "no-spin": {
+        "inference": {
+          "median_ms": 30.97,
+          "p90_ms": 32.88
+        },
+        "select": {
+          "median_ms": 0.32,
+          "p90_ms": 0.36
+        },
+        "alloc": {
+          "median_ms": 0.04,
+          "p90_ms": 0.1
+        },
+        "proto_matmul": {
+          "median_ms": 0.32,
+          "p90_ms": 0.54
+        },
+        "logit_resize": {
+          "median_ms": 1.39,
+          "p90_ms": 2.59
+        },
+        "threshold": {
+          "median_ms": 0.22,
+          "p90_ms": 0.57
+        },
+        "weights": {
+          "median_ms": 0.93,
+          "p90_ms": 1.2
+        },
+        "mask_matmul": {
+          "median_ms": 1.01,
+          "p90_ms": 3.84
+        },
+        "combine": {
+          "median_ms": 0.16,
+          "p90_ms": 0.67
+        },
+        "total": {
+          "median_ms": 5.25,
+          "p90_ms": 9.75
+        }
+      }
+    },
+    "320": {
+      "isolated": {
+        "inference": {
+          "median_ms": 14.35,
+          "p90_ms": 17.56
+        },
+        "select": {
+          "median_ms": 0.19,
+          "p90_ms": 0.22
+        },
+        "alloc": {
+          "median_ms": 0.02,
+          "p90_ms": 0.07
+        },
+        "proto_matmul": {
+          "median_ms": 0.17,
+          "p90_ms": 0.2
+        },
+        "logit_resize": {
+          "median_ms": 0.17,
+          "p90_ms": 0.69
+        },
+        "threshold": {
+          "median_ms": 0.03,
+          "p90_ms": 0.08
+        },
+        "weights": {
+          "median_ms": 0.47,
+          "p90_ms": 0.78
+        },
+        "mask_matmul": {
+          "median_ms": 0.63,
+          "p90_ms": 2.8
+        },
+        "combine": {
+          "median_ms": 0.13,
+          "p90_ms": 0.2
+        },
+        "total": {
+          "median_ms": 1.88,
+          "p90_ms": 5.12
+        }
+      },
+      "interleaved": {
+        "inference": {
+          "median_ms": 14.85,
+          "p90_ms": 31.39
+        },
+        "select": {
+          "median_ms": 0.24,
+          "p90_ms": 0.29
+        },
+        "alloc": {
+          "median_ms": 0.04,
+          "p90_ms": 0.07
+        },
+        "proto_matmul": {
+          "median_ms": 0.18,
+          "p90_ms": 0.55
+        },
+        "logit_resize": {
+          "median_ms": 0.23,
+          "p90_ms": 1.21
+        },
+        "threshold": {
+          "median_ms": 0.04,
+          "p90_ms": 0.14
+        },
+        "weights": {
+          "median_ms": 0.52,
+          "p90_ms": 0.83
+        },
+        "mask_matmul": {
+          "median_ms": 19.43,
+          "p90_ms": 70.15
+        },
+        "combine": {
+          "median_ms": 0.13,
+          "p90_ms": 0.21
+        },
+        "total": {
+          "median_ms": 24.46,
+          "p90_ms": 74.35
+        }
+      },
+      "no-spin": {
+        "inference": {
+          "median_ms": 14.29,
+          "p90_ms": 17.78
+        },
+        "select": {
+          "median_ms": 0.24,
+          "p90_ms": 0.27
+        },
+        "alloc": {
+          "median_ms": 0.04,
+          "p90_ms": 0.08
+        },
+        "proto_matmul": {
+          "median_ms": 0.18,
+          "p90_ms": 0.22
+        },
+        "logit_resize": {
+          "median_ms": 0.19,
+          "p90_ms": 0.72
+        },
+        "threshold": {
+          "median_ms": 0.04,
+          "p90_ms": 0.06
+        },
+        "weights": {
+          "median_ms": 0.49,
+          "p90_ms": 0.69
+        },
+        "mask_matmul": {
+          "median_ms": 0.74,
+          "p90_ms": 24.98
+        },
+        "combine": {
+          "median_ms": 0.12,
+          "p90_ms": 0.22
+        },
+        "total": {
+          "median_ms": 2.7,
+          "p90_ms": 26.58
+        }
+      }
+    }
+  }
+}
