@@ -66,7 +66,7 @@ def cpu_name() -> str:
             cmd = ["sysctl", "-n", "machdep.cpu.brand_string"]
             return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
         if platform.system() == "Linux":
-            for line in Path("/proc/cpuinfo").read_text().splitlines():
+            for line in Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines():
                 if line.startswith("model name"):
                     return line.split(":", 1)[1].strip()
     except OSError:
@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "docs" / "runs")
     args = parser.parse_args(argv)
 
-    config = yaml.safe_load(args.config.read_text())
+    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     frames = load_frames(args.source, args.frames, args.frame_width)
     providers = PROVIDERS[args.provider]
     missing = set(providers) - set(ort.get_available_providers())
@@ -160,7 +160,7 @@ def main(argv: list[str] | None = None) -> None:
 
     args.out.mkdir(parents=True, exist_ok=True)
     out = args.out / f"benchmark_{args.name}.json"
-    out.write_text(json.dumps(report, indent=2) + "\n")
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out}")
 
 

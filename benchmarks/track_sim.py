@@ -29,12 +29,13 @@ from road_pothole_seg.tracker import box_iou, greedy_match
 
 REPO = Path(__file__).resolve().parents[1]
 root = REPO / "data" / "merged-v1"
-cfg = yaml.safe_load((REPO / "configs/pipeline.yaml").read_text())
+cfg = yaml.safe_load((REPO / "configs/pipeline.yaml").read_text(encoding="utf-8"))
 
 
 def polys(line, w, h):
     out = []
-    for row in (root / "labels" / (Path(line).stem + ".txt")).read_text().splitlines():
+    label = root / "labels" / (Path(line).stem + ".txt")
+    for row in label.read_text(encoding="utf-8").splitlines():
         v = row.split()
         if v and v[0] == "1":
             out.append(np.array(v[1:], float).reshape(-1, 2) * [w, h])
@@ -60,7 +61,7 @@ def warps(mode, w, h):
 
 
 def clips(mode, n, seed=0):
-    lines = (root / "val.txt").read_text().split()
+    lines = (root / "val.txt").read_text(encoding="utf-8").split()
     random.Random(seed).shuffle(lines)
     seg = Segmenter(str(REPO / "models/baseline-640.onnx"), **cfg["segmenter"])
     made = 0
@@ -174,7 +175,7 @@ def main(argv=None):
                   "model": "baseline-640.onnx", "conf": conf,
                   "detector_coverage": round(det, 3), "chosen": chosen, "grid": rows}  # fmt: skip
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(report, indent=2) + "\n")
+        args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {args.out}")
 
 
