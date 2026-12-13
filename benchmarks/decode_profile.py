@@ -7,8 +7,9 @@ Why: on a 4-core Windows PC, post-processing (NMS + mask decoding) ran 10-45x sl
 on a Mac M1 while inference was about as fast. This script times every step separately,
 at each input size, in three modes:
 - isolated:    all inference first, then all post-processing (no ONNX Runtime work nearby),
-- interleaved: inference right before each post-processing, as in real use,
-- no-spin:     interleaved, with ONNX Runtime's spin-waiting threads turned off.
+- interleaved: inference right before each post-processing, with ONNX Runtime's default
+               spin-waiting threads (Segmenter up to v1.0.0),
+- no-spin:     interleaved, with spin-waiting turned off (Segmenter since v1.0.1).
 If isolated or no-spin is much faster than interleaved, ONNX Runtime's spinning threads
 are starving the post-processing of CPU. If all three are slow, one step is slow on its
 own, and the step columns say which. It also records the numpy, OpenCV and ONNX Runtime
@@ -119,10 +120,10 @@ def profiled_postprocess(
     return masks, ms
 
 
-def no_spin_session(model_path: str) -> ort.InferenceSession:
-    """CPU session whose intra-op threads sleep instead of spin-waiting between runs."""
+def cpu_session(model_path: str, spin: bool) -> ort.InferenceSession:
+    """CPU session whose intra-op threads spin-wait between runs (ORT's default) or sleep."""
     so = ort.SessionOptions()
-    so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+    so.add_session_config_entry("session.intra_op.allow_spinning", "1" if spin else "0")
     return ort.InferenceSession(model_path, sess_options=so, providers=["CPUExecutionProvider"])
 
 
@@ -230,8 +231,7 @@ def main(argv: list[str] | None = None) -> None:
         seg = Segmenter(model, **{k: seg_cfg[k] for k in ("conf", "iou", "mask_threshold")})
         results = {}
         for mode in MODES:
-            if mode == "no-spin":
-                seg.session = no_spin_session(model)
+            seg.session = cpu_session(model, spin=mode != "no-spin")
             results[mode] = profile_mode(seg, frames, seg_cfg, mode, args.warmup)
         report["sizes"][str(size)] = results
         print(format_table(size, results), "\n")

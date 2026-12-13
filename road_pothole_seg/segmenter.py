@@ -27,7 +27,7 @@ ROAD, POTHOLE = "road", "pothole"
 PAD_VALUE = 114  # Ultralytics' letterbox grey
 MAX_DET = 300  # Ultralytics' cap on detections per image
 MAX_WH = 7680  # class offset for class-aware NMS, as in Ultralytics
-CV_MAX_CHANNELS = 512  # cv2.resize works on at most this many channels at once
+CV_MAX_CHANNELS = 128  # cv2.resize limit per call: 128 in OpenCV 5 (512 in OpenCV 4)
 
 
 def validate_frame(frame: np.ndarray) -> None:
@@ -228,8 +228,12 @@ class Segmenter:
         if input_size is not None and input_size <= 0:
             raise ValueError(f"input_size must be positive, got {input_size}")
 
+        # By default ONNX Runtime's threads busy-wait after each run and take the cores that
+        # mask decoding needs next: decoding was 7-15x slower on a 4-core PC.
+        options = ort.SessionOptions()
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
         self.session = ort.InferenceSession(
-            model_path, providers=providers or ["CPUExecutionProvider"]
+            model_path, sess_options=options, providers=providers or ["CPUExecutionProvider"]
         )
         inp = self.session.get_inputs()[0]
         model_h, model_w = inp.shape[2], inp.shape[3]

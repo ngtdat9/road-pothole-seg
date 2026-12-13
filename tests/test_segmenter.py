@@ -1,9 +1,11 @@
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
-from conftest import FakeDet, FakeModel
+from conftest import FakeDet, FakeModel, FakeSession
 
+from road_pothole_seg import segmenter as segmenter_module
 from road_pothole_seg.segmenter import (
     Segmenter,
     class_names,
@@ -127,11 +129,50 @@ def test_empty_masks_are_dropped(fake_model: FakeModel) -> None:
     assert Segmenter("fake.onnx")(_frame(640, 640)).pothole_masks == []
 
 
+@pytest.mark.parametrize("n", [128, 129, 300])
+def test_many_detections_in_one_frame(fake_model: FakeModel, n: int) -> None:
+    """OpenCV 5 resizes at most 128 channels at once (OpenCV 4: 512); 300 = MAX_DET.
+
+    Boxes sit on a 20 x 15 grid with falling scores. Every third mask is empty, so a
+    mask that ended up with the wrong detection would show.
+    """
+    out = np.zeros((4 + 2 + 32, n), dtype=np.float32)
+    col, row = np.arange(n) % 20, np.arange(n) // 20
+    out[:4] = [col * 32 + 16, row * 32 + 16, np.full(n, 16), np.full(n, 16)]
+    out[4 + 1] = np.linspace(0.9, 0.5, n)  # potholes
+    out[6] = np.where(np.arange(n) % 3 == 0, -1.0, 1.0)
+    protos = np.full((32, 160, 160), 10.0, dtype=np.float32)
+    fake_model.outputs = lambda: [out[None], protos[None]]
+
+    seg = Segmenter("fake.onnx")(_frame(640, 640))
+
+    full = [i for i in range(n) if i % 3 != 0]
+    assert seg.scores == pytest.approx(out[5, full].tolist())
+    for i, mask in zip(full, seg.pothole_masks, strict=True):
+        x, y = col[i] * 32 + 8, row[i] * 32 + 8
+        assert mask[y : y + 16, x : x + 16].all() and mask.sum() == 16 * 16
+
+
 def test_records_stage_timings(fake_model: FakeModel) -> None:
     s = Segmenter("fake.onnx")
     s(_frame(100, 100))
     assert set(s.last_timings_ms) == {"preprocess", "inference", "postprocess"}
     assert fake_model.calls[0].shape == (1, 3, 640, 640)
+
+
+def test_session_threads_do_not_spin(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Spinning ONNX Runtime threads starve mask decoding of CPU on a 4-core PC."""
+    seen: dict[str, Any] = {}
+
+    def fake_session(*_args: Any, **kwargs: Any) -> FakeSession:
+        seen.update(kwargs)
+        return FakeSession(FakeModel())
+
+    monkeypatch.setattr(segmenter_module.ort, "InferenceSession", fake_session)
+    Segmenter("fake.onnx")
+    entry = seen["sess_options"].get_session_config_entry("session.intra_op.allow_spinning")
+    assert entry == "0"
+    assert seen["providers"] == ["CPUExecutionProvider"]
 
 
 def test_input_size_comes_from_the_model(fake_model: FakeModel) -> None:
