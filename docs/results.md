@@ -86,3 +86,33 @@ Details in `docs/runs/baseline/pixel_val.json`.
 Road IoU without filling is lower than failures.md's 0.908 because that number used
 Ultralytics' polygon output, which closes holes in the road mask; with filling the two
 agree (0.926 vs 0.927).
+
+## CPU speed on the Windows PC, v1.0 vs v1.0.1
+
+`benchmarks/fps.py` on the Veo demo clip scaled to 640x360 (240 frames), default settings.
+Windows 10, Intel CPU with 4 logical cores, ONNX Runtime 1.32.0. Median ms per frame;
+decoding is the `postprocess` stage.
+
+| Input | v1.0 FPS | v1.0.1 FPS | v1.0 decoding | v1.0.1 decoding | v1.0 inference | v1.0.1 inference |
+|---|---|---|---|---|---|---|
+| 640 | 8.2 | **13.9** | 33.7 | 5.8 | 74.0 | 60.2 |
+| 480 | 7.0 | **24.5** | 90.2 | 6.0 | 36.6 | 31.2 |
+| 320 | 27.2 | **51.3** | 11.2 | 2.8 | 15.4 | 14.2 |
+
+v1.0 is the second of two default runs (2026-12-04; the first gave 6.7 / 6.8 / 28.7 FPS),
+v1.0.1 is one run (2026-12-13). Sources: `docs/runs/benchmark_pc-640w-repeat.json`,
+`benchmark_pc-windows-640w.json`, `benchmark_pc-640w-nospin.json`. At 1280x720 only v1.0
+was measured on the PC: 7.1 / 10.8 / 29.4 FPS (`benchmark_pc-windows.json`).
+
+`benchmarks/decode_profile.py` shows the cause: ONNX Runtime's threads keep spinning after
+inference and starve numpy's matrix products. Same code, same run, median ms of decoding:
+
+| Input | Spinning (v1.0 default) | No spinning (v1.0.1) | Where the time went |
+|---|---|---|---|
+| 640 | 39.1 | 5.6 | prototype product 31.0 -> 0.5 |
+| 480 | 76.2 | 5.3 | mask product 51.8 -> 1.0, prototype product 8.0 -> 0.3 |
+| 320 | 24.5 | 2.7 | mask product 19.4 -> 0.7 |
+
+Inference was not slower without spinning. The Mac M1 does not have the problem (decoding
+2.7 / 2.3 / 1.1 ms spinning, 2.4 / 2.0 / 1.0 ms without). Sources:
+`docs/runs/decode_profile_pc-windows.json`, `decode_profile_mac-m1.json`.

@@ -162,6 +162,24 @@ released `v1.0`. The PC benchmark was dropped.
   missed a dark mid-road pothole (~4 s) and a large broken patch in the foreground
   (~7.5 s); some crack patches detected as potholes. Demo only, not an evaluation.
 
+## v1.0.1 — Windows PC benchmark and fixes
+
+- 2026-12-04: benchmark on the Windows PC after all (4 logical cores), to see if it can run
+  Project 2. First run stopped with `UnicodeDecodeError`: Windows read
+  `configs/pipeline.yaml` with its own codepage. `fps.py` and `track_sim.py` now read and
+  write UTF-8. At 640x360, v1.0 ran at 8.2 / 7.0 / 27.2 FPS at 640 / 480 / 320; mask
+  decoding took 34 / 90 / 11 ms. Limiting OpenBLAS to one thread did not help.
+- 2026-12-13: `benchmarks/decode_profile.py` times each decoding step. Cause: ONNX Runtime's
+  threads spin-wait after inference and starve numpy on a 4-core CPU. `Segmenter` now turns
+  spinning off: 13.9 / 24.5 / 51.3 FPS on the PC. On the Mac the change is small (0-8%
+  slower in two old/new comparisons).
+- 2026-12-13: the profiler's test also found a crash: OpenCV 5's `cv2.resize` takes at most
+  128 channels (OpenCV 4: 512), so a frame with more than 128 detections failed. Masks are
+  now resized 128 at a time; regression test with 128, 129 and 300 detections.
+- 2026-12-13: version 1.0.1, tag `v1.0.1`. API and model files unchanged (models stay on the
+  v1.0 release page). 191 tests pass; a clean install from the tag works (OpenCV 5.1.0).
+  Not tested on OpenCV 4.
+
 ## Project 1 summary (v1.0, 2026-11-28)
 
 - **What shipped:** an installable package (`Segmenter`, `analyse_potholes`,
@@ -182,6 +200,6 @@ released `v1.0`. The PC benchmark was dropped.
 - **Known limits:** small distant potholes (recall 0.55 under 0.1% of the frame),
   look-alikes (water, cracks, patches), no top-down training data. Deferred: label size
   that scales with the frame, dropping off-road potholes.
-- **For Project 2:** install from `@v1.0`; the road mask is always returned, and
+- **For Project 2:** install from `@v1.0.1` (fixes above); the road mask is always returned, and
   `metres_per_px` gives `area_m2` on top-down frames. Drone fine-tuning comes back here
   as v1.1.
